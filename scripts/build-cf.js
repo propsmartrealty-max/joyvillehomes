@@ -96,7 +96,17 @@ if (fs.existsSync(distSitemap)) {
   console.log('✅ Synchronized public/sitemap.xml from compiled edge bundle');
 }
 
-// 6. Ensure root index.html exists
+// 6. Compile Cloudflare Pages Functions (_middleware.ts, /api/mcp, /api/concierge, etc.) into dist/_worker.js
+const functionsDir = path.join(rootDir, 'functions');
+if (fs.existsSync(functionsDir)) {
+  execSync('npx wrangler pages functions build functions --outfile=dist/_worker.js', {
+    stdio: 'inherit',
+    cwd: rootDir,
+  });
+  console.log('✅ Compiled functions/ into dist/_worker.js');
+}
+
+// 7. Ensure root index.html exists
 if (fs.existsSync(path.join(distDir, 'index.html'))) {
   console.log('✅ Verified root index.html present');
 }
