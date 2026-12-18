@@ -1,4 +1,5 @@
 User-Agent: *
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 Allow: /_next/static/
 Allow: /_next/image
@@ -22,6 +23,7 @@ User-Agent: Googlebot-News
 User-Agent: bingbot
 User-Agent: YandexBot
 User-Agent: Slurp
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 Allow: /_next/static/
 Allow: /_next/image
@@ -40,6 +42,7 @@ Disallow: /*?*search=*
 
 User-Agent: Google-InspectionTool
 User-Agent: Google-Extended
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 Allow: /_next/static/
 Allow: /_next/image
@@ -53,6 +56,7 @@ User-Agent: ClaudeBot
 User-Agent: OAI-SearchBot
 User-Agent: PerplexityBot
 User-Agent: YouBot
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 Allow: /ai-manifest.json
 Allow: /_next/static/
@@ -75,6 +79,7 @@ User-Agent: Omigili
 User-Agent: GPTBot-Mobile
 User-Agent: PetalBot
 User-Agent: ImagesiftBot
+Content-Signal: ai-train=no, search=no, ai-input=no
 Disallow: /
 
 Host: https://joyville-homes.com
