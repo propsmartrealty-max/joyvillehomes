@@ -247,6 +247,133 @@ const PUNE_PROJECTS_EDGE_CATALOG: Record<string, EdgeProjectInfo> = {
   }
 };
 
+function wantsMarkdown(request: Request): boolean {
+  const accept = request.headers.get('accept');
+  if (!accept) return false;
+  return accept.split(',').some((part) => {
+    const [mediaType, ...params] = part.trim().toLowerCase().split(';');
+    if (mediaType !== 'text/markdown') return false;
+    return !params.some((p) => /^q=0(\.0+)?$/.test(p.trim()));
+  });
+}
+
+function appendVaryAccept(headers: Headers): void {
+  const existing = headers.get('Vary');
+  if (!existing) {
+    headers.set('Vary', 'Accept');
+    return;
+  }
+  const parts = existing.split(',').map((v) => v.trim().toLowerCase());
+  if (!parts.includes('accept')) {
+    headers.set('Vary', `${existing}, Accept`);
+  }
+}
+
+function decodeHtmlEntities(text: string): string {
+  return text
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;|&#x27;/gi, "'")
+    .replace(/&rsquo;|&lsquo;/gi, "'")
+    .replace(/&rdquo;|&ldquo;/gi, '"')
+    .replace(/&mdash;/gi, '—')
+    .replace(/&ndash;/gi, '–')
+    .replace(/&hellip;/gi, '...')
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCharCode(Number(dec)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
+}
+
+function htmlToMarkdown(html: string, canonicalUrl: string): string {
+  const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const title = titleMatch ? decodeHtmlEntities(titleMatch[1].replace(/<[^>]+>/g, '')).trim() : '';
+
+  const descMatch =
+    html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["'][^>]*>/i) ||
+    html.match(/<meta[^>]+content=["']([^"']*)["'][^>]+name=["']description["'][^>]*>/i);
+  const description = descMatch ? decodeHtmlEntities(descMatch[1]).trim() : '';
+
+  // Prefer <main> content if present, otherwise fall back to <body> or full HTML
+  const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
+  const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+  let content = mainMatch ? mainMatch[1] : bodyMatch ? bodyMatch[1] : html;
+
+  // Strip non-content elements
+  content = content
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<noscript[\s\S]*?<\/noscript>/gi, '')
+    .replace(/<svg[\s\S]*?<\/svg>/gi, '')
+    .replace(/<template[\s\S]*?<\/template>/gi, '');
+
+  // Convert headings
+  content = content.replace(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/gi, (_, level, inner) => {
+    const clean = decodeHtmlEntities(inner.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+    return clean ? `\n\n${'#'.repeat(Number(level))} ${clean}\n\n` : '';
+  });
+
+  // Convert links
+  content = content.replace(/<a\b[^>]*href=["']([^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi, (_, href, inner) => {
+    const text = decodeHtmlEntities(inner.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+    if (!text) return '';
+    const trimmedHref = href.trim();
+    if (!trimmedHref || trimmedHref.startsWith('javascript:')) return text;
+    const resolvedHref = trimmedHref.startsWith('/') ? `https://joyville-homes.com${trimmedHref}` : trimmedHref;
+    return `[${text}](${resolvedHref})`;
+  });
+
+  // Convert inline formatting
+  content = content
+    .replace(/<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>/gi, (_, __, inner) => {
+      const clean = inner.replace(/<[^>]+>/g, '').trim();
+      return clean ? `**${clean}**` : '';
+    })
+    .replace(/<(em|i)\b[^>]*>([\s\S]*?)<\/\1>/gi, (_, __, inner) => {
+      const clean = inner.replace(/<[^>]+>/g, '').trim();
+      return clean ? `*${clean}*` : '';
+    })
+    .replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, (_, inner) => {
+      const clean = inner.replace(/<[^>]+>/g, '').trim();
+      return clean ? `\`${clean}\`` : '';
+    });
+
+  // Convert list items, tables, and block breaks
+  content = content
+    .replace(/<li\b[^>]*>/gi, '\n- ')
+    .replace(/<\/li>/gi, '')
+    .replace(/<tr\b[^>]*>/gi, '\n| ')
+    .replace(/<\/tr>/gi, '')
+    .replace(/<t[hd]\b[^>]*>/gi, '')
+    .replace(/<\/t[hd]>/gi, ' | ')
+    .replace(/<hr\s*\/?>/gi, '\n\n---\n\n')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|section|article|header|footer|blockquote|ul|ol|table|details|summary)>/gi, '\n\n');
+
+  // Strip all remaining tags and normalize whitespace
+  content = decodeHtmlEntities(content.replace(/<[^>]+>/g, ''));
+  content = content
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n[ \t]+/g, '\n')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  const frontmatter = [
+    '---',
+    title ? `title: "${title.replace(/"/g, '\\"')}"` : null,
+    description ? `description: "${description.replace(/"/g, '\\"')}"` : null,
+    `url: ${canonicalUrl}`,
+    '---',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  return `${frontmatter}\n\n${content}\n`;
+}
+
 export async function onRequest(context: EventContext): Promise<Response> {
   try {
     const url = new URL(context.request.url);
@@ -327,10 +454,24 @@ export async function onRequest(context: EventContext): Promise<Response> {
       });
     }
 
-    // 7. Edge HTML Transformation via HTMLRewriter for Google Ecosystem & SEO
+    // 7. Content Negotiation (Markdown for Agents) & Edge HTML Transformation
     const contentType = response.headers.get('content-type') || '';
     if (response.status === 200 && contentType.includes('text/html')) {
       const canonicalUrl = `https://joyville-homes.com${pathname === '/' ? '' : pathname}`;
+      appendVaryAccept(newHeaders);
+
+      if (wantsMarkdown(context.request)) {
+        const html = await response.text();
+        const markdown = htmlToMarkdown(html, canonicalUrl);
+        newHeaders.set('Content-Type', 'text/markdown; charset=utf-8');
+        newHeaders.delete('Content-Length');
+        newHeaders.delete('Content-Encoding');
+        newHeaders.delete('ETag');
+        return new Response(context.request.method === 'HEAD' ? null : markdown, {
+          status: 200,
+          headers: newHeaders,
+        });
+      }
 
       const isProjectPage = pathname.startsWith('/projects/');
       const projectSlug = isProjectPage ? pathname.replace(/^\/projects\//, '').replace(/\/$/, '') : '';
