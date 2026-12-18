@@ -32,6 +32,14 @@
   Cache-Control: public, max-age=31536000, immutable
   Access-Control-Allow-Origin: *
 
+# Homepage Agent Discovery Link Headers (RFC 8288 & RFC 9727)
+/
+  Link: </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json", </ai-manifest.json>; rel="service-desc"; type="application/json", </llms.txt>; rel="service-doc"; type="text/plain", </llms.txt>; rel="describedby"; type="text/plain"
+
+/.well-known/api-catalog
+  Content-Type: application/linkset+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
 # API Security: Strictly No Caching, No Indexing
 /api/*
   Cache-Control: no-store, no-cache, must-revalidate, max-age=0

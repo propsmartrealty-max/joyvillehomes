@@ -1,0 +1,54 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://joyville-homes.com/",
+      "api-catalog": [
+        {
+          "href": "https://joyville-homes.com/.well-known/api-catalog",
+          "type": "application/linkset+json"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "https://joyville-homes.com/ai-manifest.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://joyville-homes.com/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://joyville-homes.com/llms.txt",
+          "type": "text/plain"
+        },
+        {
+          "href": "https://joyville-homes.com/ai-manifest.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://joyville-homes.com/sitemap.xml",
+          "type": "application/xml"
+        }
+      ]
+    },
+    {
+      "anchor": "https://joyville-homes.com/api/concierge",
+      "service-doc": [
+        {
+          "href": "https://joyville-homes.com/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "https://joyville-homes.com/ai-manifest.json",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

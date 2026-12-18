@@ -460,6 +460,18 @@ export async function onRequest(context: EventContext): Promise<Response> {
       const canonicalUrl = `https://joyville-homes.com${pathname === '/' ? '' : pathname}`;
       appendVaryAccept(newHeaders);
 
+      if (pathname === '/') {
+        const discoveryLinks = [
+          '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
+          '</ai-manifest.json>; rel="service-desc"; type="application/json"',
+          '</llms.txt>; rel="service-doc"; type="text/plain"',
+          '</llms.txt>; rel="describedby"; type="text/plain"',
+        ];
+        if (!newHeaders.has('Link')) {
+          newHeaders.set('Link', discoveryLinks.join(', '));
+        }
+      }
+
       if (wantsMarkdown(context.request)) {
         const html = await response.text();
         const markdown = htmlToMarkdown(html, canonicalUrl);
