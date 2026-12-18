@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "protocolVersion": "2025-03-26",
+  "serverInfo": {
+    "name": "joyville-homes-pune-mcp",
+    "title": "Joyville Homes Pune MCP Server",
+    "version": "1.0.0"
+  },
+  "description": "Official Model Context Protocol server for Shapoorji Pallonji & Joyville Homes Pune real estate projects, pricing, floor plans, MahaRERA records, and ROI intelligence.",
+  "documentationUrl": "https://joyville-homes.com/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "/api/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "search_projects",
+      "description": "Search Shapoorji Pallonji & Joyville Pune residential projects by location or configuration."
+    },
+    {
+      "name": "get_project_details",
+      "description": "Retrieve verified pricing, floor plans, carpet areas, and MahaRERA registration for a Joyville Pune project."
+    },
+    {
+      "name": "calculate_roi_estimate",
+      "description": "Calculate estimated rental yield and 5-year appreciation for Pune micro-markets."
+    }
+  ],
+  "resources": [
+    {
+      "uri": "https://joyville-homes.com/llms.txt",
+      "name": "Joyville Pune Knowledge Graph",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "https://joyville-homes.com/ai-manifest.json",
+      "name": "Joyville AI Entity Manifest",
+      "mimeType": "application/json"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "compare_pune_projects",
+      "description": "Compare Joyville Pune projects across Hinjewadi, Hadapsar, Bavdhan, and Purandar by budget and ROI."
+    }
+  ]
+}
