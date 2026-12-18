@@ -8,6 +8,7 @@ import DemandPulse from '@/components/DemandPulse';
 import SEOFooter from "@/components/SEOFooter";
 import CookieConsent from "@/components/CookieConsent";
 import ClientWrapper from "@/components/ClientWrapper";
+import WebMCPProvider from "@/components/WebMCPProvider";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import Script from 'next/script';
 import SovereignExitIntent from "@/components/SovereignExitIntent";
@@ -445,6 +446,7 @@ export default function RootLayout({
         </noscript>
         <SGEAnswerHub />
         <ClientWrapper>
+          <WebMCPProvider />
           <DemandPulse />
           <FloatingWhatsApp />
           <div className="min-h-[100dvh] flex flex-col relative text-foreground w-full overflow-x-hidden">
