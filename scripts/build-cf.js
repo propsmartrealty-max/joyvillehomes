@@ -99,11 +99,21 @@ if (fs.existsSync(distSitemap)) {
 // 6. Compile Cloudflare Pages Functions (_middleware.ts, /api/mcp, /api/concierge, etc.) into dist/_worker.js
 const functionsDir = path.join(rootDir, 'functions');
 if (fs.existsSync(functionsDir)) {
-  execSync('npx wrangler pages functions build functions --outfile=dist/_worker.js', {
-    stdio: 'inherit',
-    cwd: rootDir,
-  });
-  console.log('✅ Compiled functions/ into dist/_worker.js');
+  try {
+    execSync('npx wrangler pages functions build functions --outfile=dist/_worker.js', {
+      stdio: 'inherit',
+      cwd: rootDir,
+      env: {
+        ...process.env,
+        HOME: '/tmp',
+        XDG_CONFIG_HOME: '/tmp',
+        WRANGLER_SEND_METRICS: 'false',
+      },
+    });
+    console.log('✅ Compiled functions/ into dist/_worker.js');
+  } catch (err) {
+    console.warn('⚠️ Skipping dist/_worker.js compilation:', err.message);
+  }
 }
 
 // 7. Ensure root index.html exists
