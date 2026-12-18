@@ -39,7 +39,12 @@
       "id": "search-pune-projects",
       "name": "Search Joyville Pune Projects",
       "description": "Search all 12 Shapoorji Pallonji & Joyville Pune developments by micro-market (Hinjewadi, Hadapsar, Bavdhan, Purandar), budget, and BHK configuration.",
-      "tags": ["real-estate", "pune", "search", "maharera"],
+      "tags": [
+        "real-estate",
+        "pune",
+        "search",
+        "maharera"
+      ],
       "examples": [
         "Find 2 BHK flats in Hinjewadi Phase 1 under 1 Crore",
         "List ready-to-move projects in Hadapsar"
@@ -49,7 +54,11 @@
       "id": "get-project-cost-sheet",
       "name": "Get Verified Pricing & Floor Plans",
       "description": "Retrieve verified 2026 cost sheets, carpet areas, MahaRERA registration numbers, and possession timelines for any Joyville Pune project.",
-      "tags": ["pricing", "floor-plans", "maharera"],
+      "tags": [
+        "pricing",
+        "floor-plans",
+        "maharera"
+      ],
       "examples": [
         "Get Joyville Vyomora Hinjewadi price list and MahaRERA number",
         "Show floor plans for Joyville Sensorium"
@@ -59,7 +68,12 @@
       "id": "estimate-investment-roi",
       "name": "Pune Real Estate ROI & Rental Yield Estimator",
       "description": "Calculate projected rental yields, monthly rental income, and 5-year capital appreciation across Pune IT and township corridors.",
-      "tags": ["roi", "investment", "nri", "analytics"],
+      "tags": [
+        "roi",
+        "investment",
+        "nri",
+        "analytics"
+      ],
       "examples": [
         "Estimate 5-year ROI for a 95 Lakh 2 BHK in Hinjewadi Phase 1"
       ]
