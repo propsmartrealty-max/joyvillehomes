@@ -154,6 +154,9 @@ export default function RootLayout({
         ) : null}
         <link rel="preconnect" href="https://api.whatsapp.com" />
         <link rel="dns-prefetch" href="https://wa.me" />
+        <link rel="alternate" type="text/plain" href="https://joyville-homes.com/llms.txt" title="Joyville Pune LLM Knowledge Base" />
+        <link rel="alternate" type="text/plain" href="https://joyville-homes.com/llms-full.txt" title="Joyville Pune Full AI Search Index" />
+        <link rel="alternate" type="application/json" href="https://joyville-homes.com/chatgpt-search.json" title="ChatGPT Search Query Matrix" />
         <link rel="prefetch" href="/projects" />
         <link rel="prefetch" href="/press-research" />
         <link rel="prefetch" href="/locality/compare" />

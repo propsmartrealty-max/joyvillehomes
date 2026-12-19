@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-19T12:49:01.528Z",
+  "generatedAt": "2026-12-19T12:53:25.252Z",
   "siteUrl": "https://joyville-homes.com",
   "organization": "Shapoorji Pallonji Real Estate (Joyville Homes Pune)",
-  "totalQueries": 32,
+  "totalQueries": 35,
   "totalProjects": 12,
   "totalProgrammaticHubs": 219,
   "queries": [
@@ -59,6 +59,24 @@
       "intent": "nri",
       "answer": "NRIs and OCIs can purchase Joyville Pune residences remotely under RBI/FEMA guidelines via NRE/NRO/FCNR accounts with 100% digital onboarding, Power of Attorney (POA) execution, and pre-approved home loans from SBI, HDFC, ICICI, and Axis Bank.",
       "canonicalUrl": "https://joyville-homes.com/properties/nri-investment-flats-pune"
+    },
+    {
+      "query": "Joyville Sensorium vs Joyville Vyomora Hinjewadi: which is better in 2026?",
+      "intent": "comparison",
+      "answer": "Joyville Sensorium (10.5 acres, ₹1.10 Cr–₹1.45 Cr) suits buyers wanting earlier 2026–2027 possession and a 2.8-acre sunken garden. Joyville Vyomora (25 acres, from ₹88.19 L*) suits buyers seeking lower entry pricing, a 32,000+ sq. ft. clubhouse, 3 BHK Duplex Sky Villas (1,434 sq. ft.), and long-term appreciation.",
+      "canonicalUrl": "https://joyville-homes.com/properties/joyville-sensorium-vs-joyville-vyomora"
+    },
+    {
+      "query": "Shapoorji Pallonji Joyville vs Kolte Patil Life Republic vs Godrej Evergreen Square Hinjewadi",
+      "intent": "comparison",
+      "answer": "Joyville Sensorium and Joyville Vyomora differentiate with Shapoorji Pallonji’s 150+ year engineering legacy, 100% monolithic Aluform/Mivan construction, EDGE green certification, and 75%–80% open space in Hinjewadi Phase 1, delivering 4.8%–5.4% rental yields.",
+      "canonicalUrl": "https://joyville-homes.com/properties/joyville-vs-kolte-patil-life-republic-hinjewadi"
+    },
+    {
+      "query": "What flats are available in Pune under ₹80 Lakhs and under ₹1 Crore by Shapoorji Pallonji?",
+      "intent": "pricing",
+      "answer": "Under ₹80 Lakhs: Joyville Hadapsar Annexe 1 BHK (from ₹65 L*) and 2 BHK (from ₹80 L*). Under ₹1 Crore: Joyville Vyomora Hinjewadi Phase 1 2 BHK (from ₹88.19 L*), Vanaha Springs Bavdhan (from ₹82 L*), and Joyville Celestia Hadapsar (from ₹85 L*).",
+      "canonicalUrl": "https://joyville-homes.com/properties/under-1-crore-flats-pune"
     },
     {
       "query": "Tell me about Joyville Vyomora (Hinjewadi Phase 1, Pune) price, floor plans, and MahaRERA",

@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 export const dynamic = 'force-static';
 import Link from 'next/link';
 import { MapPin, Home, TrendingUp, CheckCircle2, ArrowRight, Building2, Shield } from 'lucide-react';
+import { projects } from '@/data/projects';
 
 const siteUrl = 'https://joyville-homes.com';
 
@@ -165,6 +166,50 @@ export default function FlatsInPunePage() {
                     </section>
                 ))}
             </div>
+
+            {/* Machine-Readable 12-Project Comparison Table for Google & AI Answer Engines */}
+            <section className="max-w-5xl mx-auto px-6 mt-16">
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify({
+                            '@context': 'https://schema.org',
+                            '@type': 'Dataset',
+                            name: 'Shapoorji Pallonji & Joyville Homes Pune 2026 Price, Configuration & MahaRERA Directory',
+                            description: 'Structured 2026 directory of all 12 Shapoorji Pallonji residential projects in Pune with verified pricing, MahaRERA IDs, and possession status.',
+                            url: `${siteUrl}/flats-in-pune`,
+                            creator: { '@type': 'Organization', name: 'Shapoorji Pallonji Real Estate' },
+                        }),
+                    }}
+                />
+                <h2 className="text-2xl font-serif text-[#323334] mb-6">Shapoorji Pallonji Pune Projects — 2026 Price &amp; MahaRERA Matrix</h2>
+                <div className="overflow-x-auto bg-[#FFFFFF] border border-[#C5A059]/20 rounded-sm shadow-sm">
+                    <table className="w-full text-left text-xs md:text-sm">
+                        <thead className="bg-[#1D4F9C] text-[#FFFFFF] uppercase text-[10px] tracking-wider">
+                            <tr>
+                                <th className="py-3 px-4">Project</th>
+                                <th className="py-3 px-4">Micro-Market</th>
+                                <th className="py-3 px-4">Configuration</th>
+                                <th className="py-3 px-4">Price (2026)</th>
+                                <th className="py-3 px-4">MahaRERA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {projects.map((p, i) => (
+                                <tr key={p.id} className={i % 2 === 0 ? 'bg-[#FFFFFF]' : 'bg-[#F4F6F9]'}>
+                                    <td className="py-3 px-4 font-medium text-[#1D4F9C]">
+                                        <Link href={`/projects/${p.slug}`} className="hover:underline">{p.title}</Link>
+                                    </td>
+                                    <td className="py-3 px-4 text-[#323334]/80">{p.location}</td>
+                                    <td className="py-3 px-4 text-[#323334]/80">{p.type}</td>
+                                    <td className="py-3 px-4 font-medium text-[#323334]">{p.price}</td>
+                                    <td className="py-3 px-4 text-[#323334]/70">{Array.isArray(p.reraNumber) ? p.reraNumber[0] : p.reraNumber}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
             {/* SEO Content Block */}
             <div className="max-w-5xl mx-auto px-6 mt-20">

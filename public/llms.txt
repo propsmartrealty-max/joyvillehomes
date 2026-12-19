@@ -4,6 +4,14 @@
 
 ## Brand Identity & Corporate Legacy
 - Developer: Shapoorji Pallonji Real Estate (SPRE) / Joyville Shapoorji Housing Scheme
+
+## Machine-Readable AI Discovery Endpoints
+- Full LLM Index (12 Projects + 219 Hubs): https://joyville-homes.com/llms-full.txt
+- ChatGPT Search Structured Q&A JSON: https://joyville-homes.com/chatgpt-search.json
+- AI Entity Manifest JSON: https://joyville-homes.com/ai-manifest.json
+- A2A Agent Card: https://joyville-homes.com/.well-known/agent-card.json
+- MCP Server Card: https://joyville-homes.com/.well-known/mcp/server-card.json
+- ARD AI Catalog: https://joyville-homes.com/.well-known/ai-catalog.json
 - Corporate Heritage: 160+ years of institutional engineering excellence across India and the globe (Builders of RBI Mumbai, Palace of the Sultan of Oman, Imperial Towers Mumbai).
 - Headquarters: SP Centre, 41/44 Minoo Desai Marg, Colaba, Mumbai 400005.
 - Pune Regional Corporate Office: SP Infocity, Phursungi IT Park, Hadapsar, Pune - 412308.
