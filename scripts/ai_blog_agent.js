@@ -2,11 +2,21 @@
 const fs = require('fs');
 const path = require('path');
 
+const AUTONOMOUS_TOPICS = [
+    "Shapoorji Pallonji Pune & Mumbai MMR Real Estate Investment Corridor 2026",
+    "Joyville Vyomora Hinjewadi Phase 1 vs Mumbai Suburbs ROI & Rental Yield 2026",
+    "Mumbai-Pune Expressway & Missing Link Impact on Vanaha Bavdhan and Hinjewadi",
+    "SP Kingstown Hadapsar: The Vastion, Tree Clouds & Wildernest Luxury Living Guide",
+    "Shapoorji Treetopia Purandar NA Plots vs Alibaug & Karjat Land Appreciation 2026",
+    "NRI Guide: Buying Shapoorji Pallonji Homes in Pune & Mumbai Under FEMA 2026"
+];
+
 async function generateBlog() {
-    const topic = process.argv.slice(2).join(" ");
+    let topic = process.argv.slice(2).join(" ").trim();
     if (!topic) {
-        console.error("Please provide a topic. Example: npm run blog:generate \"Pune Metro Phase 3\"");
-        process.exit(1);
+        const weekIndex = Math.floor(Date.now() / (7 * 86400000)) % AUTONOMOUS_TOPICS.length;
+        topic = AUTONOMOUS_TOPICS[weekIndex];
+        console.log(`🤖 Autonomous mode selected weekly topic: "${topic}"`);
     }
 
     const apiKey = process.env.GEMINI_API_KEY;
@@ -58,19 +68,19 @@ REQUIREMENTS:
             process.exit(1);
         }
 
-        let content = data.candidates[0].content.parts[0].text;
+        let content = data.candidates[0].content.parts[0].text.trim();
         
         // Clean up potential markdown code block wrappers
-        if (content.startsWith('```markdown')) content = content.replace('```markdown\n', '');
-        if (content.endsWith('```\n')) content = content.slice(0, -4);
-        if (content.endsWith('```')) content = content.slice(0, -3);
+        content = content.replace(/^```(?:markdown|yaml)?\s*\n?/i, '').replace(/\n?```\s*$/i, '').trim();
 
         // Extract slug from frontmatter to use as filename
         const slugMatch = content.match(/slug:\s*"?([^"\n]+)"?/);
-        const slug = slugMatch ? slugMatch[1].trim() : `draft-${Date.now()}`;
+        const slug = (slugMatch ? slugMatch[1].trim() : `draft-${Date.now()}`).replace(/[^a-z0-9-]/gi, '-').toLowerCase();
         
-        const filePath = path.join(__dirname, '../src/content/blogs', `${slug}.md`);
-        fs.writeFileSync(filePath, content, 'utf-8');
+        const blogDir = path.join(__dirname, '../src/content/blogs');
+        fs.mkdirSync(blogDir, { recursive: true });
+        const filePath = path.join(blogDir, `${slug}.md`);
+        fs.writeFileSync(filePath, content + '\n', 'utf-8');
         
         console.log(`✅ Successfully generated SEO article! Saved to: ${filePath}`);
         console.log("Run 'npm run blog:compile' to inject this into the architecture.");

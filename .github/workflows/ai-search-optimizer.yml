@@ -2,7 +2,7 @@ name: AI Models & ChatGPT Search Optimizer
 
 on:
   schedule:
-    # Runs every Sunday at 02:00 UTC to refresh AI knowledge graphs for ChatGPT Search, Gemini, Perplexity & Claude
+    # Runs every Sunday at 02:00 UTC: Gemini blog generation -> cf:build -> push -> GSC/Indexing/IndexNow
     - cron: '0 2 * * 0'
   workflow_dispatch:
 
@@ -29,8 +29,19 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Generate ChatGPT Search & Multi-LLM Knowledge Graphs
-        run: npm run seo:chatgpt
+      - name: Generate Weekly Gemini SEO Guide (Pune & Mumbai Corridor)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "$GEMINI_API_KEY" ]; then
+            npm run blog:generate
+          else
+            echo "GEMINI_API_KEY not set, skipping blog generation."
+          fi
+        continue-on-error: true
+
+      - name: Build Edge Bundle, Sitemap & Multi-LLM Knowledge Graphs
+        run: npm run cf:build
 
       - name: Validate Generated AI Manifests
         run: |
@@ -43,15 +54,26 @@ jobs:
           console.log('Validated', data.queries.length, 'AI queries and llms-full.txt');
           "
 
-      - name: Commit Updated AI Search Artifacts
+      - name: Commit Updated Content & Edge Bundle
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
-          if git diff --exit-code --quiet public/chatgpt-search.json public/llms-full.txt; then
+          if git diff --exit-code --quiet src/content/blogs src/data/generated-blogs.ts public/chatgpt-search.json public/llms-full.txt public/sitemap.xml; then
             echo "AI search artifacts are up to date."
           else
-            git add public/chatgpt-search.json public/llms-full.txt
-            git commit -m "chore(ai-seo): refresh ChatGPT Search and multi-LLM knowledge graphs [skip ci]"
+            git add src/content/blogs src/data/generated-blogs.ts public/chatgpt-search.json public/llms-full.txt public/sitemap.xml dist
+            git commit -m "chore(ai-seo): weekly Gemini SEO guide, edge build & LLM index [skip ci]"
             git push
           fi
+
+      - name: Sync Sitemaps & Index New URLs via Google Search Console + IndexNow
+        env:
+          GCP_SERVICE_ACCOUNT_JSON: ${{ secrets.GCP_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -n "$GCP_SERVICE_ACCOUNT_JSON" ]; then
+            echo "$GCP_SERVICE_ACCOUNT_JSON" > service_account.json
+            npm run index:inspect || true
+            rm -f service_account.json
+          fi
+        continue-on-error: true
