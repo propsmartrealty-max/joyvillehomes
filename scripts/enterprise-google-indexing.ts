@@ -126,15 +126,27 @@ function buildTieredUrlMatrix(): { tier1: string[]; tier2: string[]; tier3: stri
   tier1Set.add(`${SITE_URL}/insights`);
   tier1Set.add(`${SITE_URL}/roi-calculator`);
 
-  // Flagship projects
+  // Flagship projects + insider hubs
   projects.forEach((p) => {
     tier1Set.add(`${SITE_URL}/projects/${p.slug}`);
+    tier2Set.add(`${SITE_URL}/projects/${p.slug}/insider`);
   });
 
   // Core localities
   localities.forEach((l) => {
     tier1Set.add(`${SITE_URL}/locality/${l.slug}`);
   });
+
+  const redirectedSlugs = new Set([
+    'residential-projects-near-hinjewadi-phase-1',
+    '2-bhk-flats-in-hinjewadi-pune',
+    'property-near-sp-infocity-phursungi',
+    'joyville-vyomora-hinjewadi',
+    'shapoorji-pallonji-joyville-home-pune',
+    'joyville-vs-competitors',
+    '3-bhk-duplex-apartments-hinjewadi-pune',
+    'joyville-vyomora-hinjewadi-price-configurations',
+  ]);
 
   // Top high-intent PSEO hubs
   const priorityPseoPrefixes = [
@@ -152,11 +164,22 @@ function buildTieredUrlMatrix(): { tier1: string[]; tier2: string[]; tier3: stri
   ];
 
   SEO_ROUTES.forEach((r) => {
+    if (
+      redirectedSlugs.has(r.slug) ||
+      r.slug.endsWith('-pune-price-list') ||
+      r.slug.endsWith('-hinjewadi-price-list') ||
+      r.slug.endsWith('-hadapsar-price-list')
+    ) {
+      return;
+    }
     const isPriority =
       priorityPseoPrefixes.some((pref) => r.slug.startsWith(pref)) ||
       r.slug.includes('-price-list-') ||
+      r.slug.includes('-cost-sheet-') ||
       r.slug.includes('-floor-plans-') ||
-      r.slug.includes('-maharera-');
+      r.slug.includes('-maharera-') ||
+      r.slug.includes('-amenities-') ||
+      r.slug.includes('-construction-update-');
     if (isPriority) {
       tier1Set.add(`${SITE_URL}/properties/${r.slug}`);
     } else if (
