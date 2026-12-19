@@ -390,6 +390,21 @@ async function inspectUrlsViaGSC(authClient: any, urls: string[]) {
     fs.mkdirSync(path.dirname(reportPath), { recursive: true });
     fs.writeFileSync(reportPath, JSON.stringify({ timestamp: new Date().toISOString(), report }, null, 2));
     console.log(`   📄 GSC Inspection report saved to ${reportPath}`);
+
+    // Pull 28-day GSC Search Analytics summary
+    const webmasters = google.webmasters({ version: 'v3', auth: authClient });
+    const endDate = new Date().toISOString().slice(0, 10);
+    const startDate = new Date(Date.now() - 28 * 86400000).toISOString().slice(0, 10);
+    const sa = await webmasters.searchanalytics.query({
+      siteUrl: gscSiteUrl,
+      requestBody: { startDate, endDate, dimensions: ['query'], rowLimit: 15 },
+    });
+    const analyticsPath = path.join(process.cwd(), '.cache', 'gsc-analytics-report.json');
+    fs.writeFileSync(
+      analyticsPath,
+      JSON.stringify({ timestamp: new Date().toISOString(), startDate, endDate, rows: sa.data.rows || [] }, null, 2)
+    );
+    console.log(`   📊 GSC Search Analytics (28d, ${sa.data.rows?.length || 0} queries) saved to ${analyticsPath}`);
   } catch (err: any) {
     console.warn(`⚠️ GSC URL Inspection skipped: ${err.message}`);
   }
