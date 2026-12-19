@@ -13,6 +13,7 @@
     "index:all": "npx tsx scripts/enterprise-google-indexing.ts && node scripts/ping-search-engines.mjs",
     "ping:search": "node scripts/ping-search-engines.mjs",
     "seo:chatgpt": "npx tsx scripts/optimize-chatgpt-search.ts",
+    "seo:gemini-pune": "npx tsx scripts/gemini-pune-seo-engine.ts",
     "blog:generate": "node scripts/ai_blog_agent.js",
     "blog:compile": "node scripts/compile_blogs.js",
     "blast": "npx tsx scripts/off-page-seo-blaster.ts",

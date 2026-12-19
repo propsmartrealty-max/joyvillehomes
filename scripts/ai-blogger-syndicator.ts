@@ -1,22 +1,78 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import fs from 'fs';
+import path from 'path';
 import { SEO_ROUTES } from '../src/data/seo-routes';
 import { getSemanticContentForSlug } from '../src/data/semantic-content';
 
 const DEV_TO_API_URL = 'https://dev.to/api/articles';
-const DEV_TO_API_KEY = process.env.DEV_TO_API_KEY || 'demo_key'; // Fallback for dry runs
+const DEV_TO_API_KEY = process.env.DEV_TO_API_KEY || 'demo_key';
 const SITE_URL = 'https://joyville-homes.com';
 
-/**
- * AI Article Generator Engine
- * In a fully mapped environment, this would call the Google Gemini API directly.
- * Here, we synthesize a highly articulate SEO article using our massive semantic blocks.
- */
-function generateSeoArticle(route: any, blocks: any[]) {
+function loadGeminiKey(): string | undefined {
+    if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY;
+    const envPath = path.join(process.cwd(), '.env.local');
+    if (fs.existsSync(envPath)) {
+        const match = fs.readFileSync(envPath, 'utf-8').match(/^GEMINI_API_KEY=(.+)$/m);
+        if (match) return match[1].trim().replace(/^["']|["']$/g, '');
+    }
+    return undefined;
+}
+
+async function generateSeoArticle(route: any, blocks: any[]): Promise<string> {
     console.log(`🤖 AI Engine synthesizing article for topic: ${route.title}`);
+    const apiKey = loadGeminiKey();
+    const canonicalLink = `${SITE_URL}/properties/${route.slug}`;
+
+    if (apiKey) {
+        const contextText = blocks
+            .map((b: any) => `${b.title}: ${(b.content || []).join(' ')}`)
+            .join('\n')
+            .slice(0, 3500);
+
+        const prompt = `Write an authoritative 2026 Pune real estate article for Dev.to about "${route.title}" (Shapoorji Pallonji / Joyville Homes Pune ecosystem).
+Target keywords: ${(route.keywords || []).join(', ')}
+Reference facts:
+${contextText}
+
+Requirements:
+- Start with YAML frontmatter:
+---
+title: "The 2026 Pune Real Estate Guide: ${route.title.replace(/"/g, '')}"
+published: true
+canonical_url: "${canonicalLink}"
+tags: ["realestate", "pune", "investment", "architecture"]
+---
+- Follow with 3-4 concise ## sections with concrete Pune infrastructure, MahaRERA transparency, and ROI takeaways.
+- Include a contextual markdown link to [${route.title}](${canonicalLink}).
+- Output ONLY the frontmatter and markdown.`;
+
+        try {
+            const res = await fetch(
+                `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
+                {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }]
+                    })
+                }
+            );
+            if (res.ok) {
+                const data: any = await res.json();
+                const text = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+                if (text) {
+                    return text.replace(/^```(?:markdown)?\s*\n?/i, '').replace(/\n?```\s*$/i, '').trim();
+                }
+            }
+        } catch (err: any) {
+            console.warn(`⚠️ Gemini syndication synthesis fallback (${err.message})`);
+        }
+    }
 
     let markdownBody = `---
-title: "The 2026 Real Estate Master Guide: ${route.title}"
+title: "The 2026 Real Estate Master Guide: ${route.title.replace(/"/g, '')}"
 published: false
+canonical_url: "${canonicalLink}"
 tags: ["realestate", "pune", "investment", "architecture"]
 ---
 
@@ -34,9 +90,8 @@ As Pune undergoes a massive infrastructure overhaul, the real estate landscape i
     });
 
     markdownBody += `## The Ultimate Investment Decision\n\n`;
-    markdownBody += `For a comprehensive list of properties matching these criteria, including highly vetted structural data and pricing algorithms, view the complete **[${route.title} Market Report](${SITE_URL}/properties/${route.slug})**.\n\n`;
-    
-    markdownBody += `*This is an automated market intelligence briefing synthesized by the Joyville Homes Pune Analytics Engine.*`;
+    markdownBody += `For a comprehensive list of properties matching these criteria, including highly vetted structural data and pricing algorithms, view the complete **[${route.title} Market Report](${canonicalLink})**.\n\n`;
+    markdownBody += `*Synthesized by the Joyville Homes Pune Analytics Engine.*`;
 
     return markdownBody;
 }
@@ -50,7 +105,9 @@ async function syndicateToDevTo(markdown: string) {
 
     try {
         console.log(`📡 Syndicating article to Dev.to API (Domain Authority: 94)...`);
-        
+        const titleLine = markdown.split('\n').find(l => l.startsWith('title:')) || 'title: Joyville Homes Pune';
+        const parsedTitle = titleLine.replace(/^title:\s*/, '').replace(/"/g, '').trim();
+
         const response = await fetch(DEV_TO_API_URL, {
             method: 'POST',
             headers: {
@@ -59,7 +116,7 @@ async function syndicateToDevTo(markdown: string) {
             },
             body: JSON.stringify({
                 article: {
-                    title: markdown.split('\n')[1].replace('title: ', '').replace(/"/g, ''),
+                    title: parsedTitle,
                     body_markdown: markdown,
                     published: true
                 }
@@ -82,15 +139,13 @@ async function executeSyndicator() {
     console.log(`🧠 STARTING AI AUTONOMOUS CONTENT SYNDICATOR 🧠`);
     console.log(`====================================================`);
 
-    // Select a random route to generate fresh backlinks every week
     const randomRoute = SEO_ROUTES[Math.floor(Math.random() * SEO_ROUTES.length)];
     const blocks = getSemanticContentForSlug(randomRoute.slug);
 
-    const articleMarkdown = generateSeoArticle(randomRoute, blocks);
-    
+    const articleMarkdown = await generateSeoArticle(randomRoute, blocks);
     await syndicateToDevTo(articleMarkdown);
-    
-    console.log(`\n🎉 AI Content Syndication sweep complete. Passive DA 94+ backlink injected.`);
+
+    console.log(`\n🎉 AI Content Syndication sweep complete.`);
 }
 
 executeSyndicator().catch(console.error);

@@ -51,11 +51,20 @@ jobs:
         run: npm run syndicate
         continue-on-error: true
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEV_TO_API_KEY: ${{ secrets.DEV_TO_API_KEY }}
 
       - name: AI Market Intelligence Scraper
         run: npm run intelligence
         continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+      - name: Gemini Pune Ecosystem SEO Engine
+        run: npm run seo:gemini-pune
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
       - name: Cleanup Credentials & Commit Updated Indexing State
         run: |

@@ -4,6 +4,8 @@ import { projects } from '../src/data/projects';
 import { SEO_ROUTES } from '../src/data/seo-routes';
 import { localities } from '../src/data/localities';
 import { blogs } from '../src/data/blogs';
+import geminiPuneSeo from '../src/data/gemini-pune-seo.json';
+import marketIntelligence from '../src/data/latest-market-intelligence.json';
 
 const SITE_URL = 'https://joyville-homes.com';
 
@@ -126,6 +128,22 @@ function buildChatGPTQueryMatrix(): ChatGPTQueryEntry[] {
     });
   }
 
+  // Merge live Gemini-synthesized Pune Ecosystem FAQs
+  if (Array.isArray(geminiPuneSeo?.faqs)) {
+    const seen = new Set(entries.map((e) => e.query.toLowerCase()));
+    for (const faq of geminiPuneSeo.faqs) {
+      if (!seen.has(faq.question.toLowerCase())) {
+        entries.push({
+          query: faq.question,
+          intent: 'project',
+          answer: faq.answer,
+          canonicalUrl: faq.canonicalUrl || `${SITE_URL}/pune-real-estate-market`,
+          ...(faq.project ? { project: faq.project } : {}),
+        });
+      }
+    }
+  }
+
   return entries;
 }
 
@@ -184,6 +202,15 @@ function generateLlmsFullTxt(queryMatrix: ChatGPTQueryEntry[]): string {
   lines.push('', '---', '', `## Programmatic Buyer-Intent & Project Hubs (${SEO_ROUTES.length})`, '');
   for (const route of SEO_ROUTES) {
     lines.push(`- [${route.h1}](${SITE_URL}/properties/${route.slug}): ${route.description}`);
+  }
+
+  lines.push('', '---', '', `## Live Gemini Pune Market Intelligence (${marketIntelligence.meta?.ai_model || 'gemini-3.5-flash-lite'})`, '');
+  lines.push(`- Headline: ${marketIntelligence.report?.headline || ''}`);
+  lines.push(`- Summary: ${marketIntelligence.report?.executive_summary || ''}`);
+  if (Array.isArray(marketIntelligence.report?.corridor_signals)) {
+    for (const c of marketIntelligence.report.corridor_signals) {
+      lines.push(`- **${c.corridor}**: YoY ${c.yoy_appreciation} | Rental Yield ${c.rental_yield} | Projects: ${(c.flagship_projects || []).join(', ')} | Catalyst: ${c.key_catalyst}`);
+    }
   }
 
   lines.push('', '---', '', `## Market Intelligence & NRI Guides (${blogs.length})`, '');

@@ -29,15 +29,22 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Generate Weekly Gemini SEO Guide (Pune & Mumbai Corridor)
+      - name: Refresh Gemini Pune Ecosystem SEO & Market Intelligence
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GCP_SERVICE_ACCOUNT_JSON: ${{ secrets.GCP_SERVICE_ACCOUNT_JSON }}
         run: |
+          if [ -n "$GCP_SERVICE_ACCOUNT_JSON" ]; then
+            echo "$GCP_SERVICE_ACCOUNT_JSON" > service_account.json
+          fi
           if [ -n "$GEMINI_API_KEY" ]; then
+            npm run intelligence
+            npm run seo:gemini-pune
             npm run blog:generate
           else
-            echo "GEMINI_API_KEY not set, skipping blog generation."
+            echo "GEMINI_API_KEY not set, skipping Gemini generation."
           fi
+          rm -f service_account.json
         continue-on-error: true
 
       - name: Build Edge Bundle, Sitemap & Multi-LLM Knowledge Graphs
@@ -59,10 +66,10 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
-          if git diff --exit-code --quiet src/content/blogs src/data/generated-blogs.ts public/chatgpt-search.json public/llms-full.txt public/sitemap.xml; then
+          if git diff --exit-code --quiet src/content/blogs src/data/generated-blogs.ts src/data/gemini-pune-seo.json src/data/latest-market-intelligence.json public/chatgpt-search.json public/llms-full.txt public/sitemap.xml; then
             echo "AI search artifacts are up to date."
           else
-            git add src/content/blogs src/data/generated-blogs.ts public/chatgpt-search.json public/llms-full.txt public/sitemap.xml dist
+            git add src/content/blogs src/data/generated-blogs.ts src/data/gemini-pune-seo.json src/data/latest-market-intelligence.json public/chatgpt-search.json public/llms-full.txt public/sitemap.xml dist
             git commit -m "chore(ai-seo): weekly Gemini SEO guide, edge build & LLM index [skip ci]"
             git push
           fi

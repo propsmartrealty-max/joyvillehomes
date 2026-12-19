@@ -3,12 +3,13 @@ const fs = require('fs');
 const path = require('path');
 
 const AUTONOMOUS_TOPICS = [
-    "Shapoorji Pallonji Pune & Mumbai MMR Real Estate Investment Corridor 2026",
-    "Joyville Vyomora Hinjewadi Phase 1 vs Mumbai Suburbs ROI & Rental Yield 2026",
-    "Mumbai-Pune Expressway & Missing Link Impact on Vanaha Bavdhan and Hinjewadi",
-    "SP Kingstown Hadapsar: The Vastion, Tree Clouds & Wildernest Luxury Living Guide",
-    "Shapoorji Treetopia Purandar NA Plots vs Alibaug & Karjat Land Appreciation 2026",
-    "NRI Guide: Buying Shapoorji Pallonji Homes in Pune & Mumbai Under FEMA 2026"
+    "Shapoorji Pallonji Pune 12-Project Ecosystem 2026: Hinjewadi, Hadapsar, Bavdhan & Purandar",
+    "Joyville Vyomora vs Joyville Sensorium Hinjewadi Phase 1: Floor Plans, Pricing & Metro Line 3 ROI",
+    "SP Kingstown Hadapsar Complete Guide: Wildernest, Tree Clouds, The Vastion & Joyville Annexe",
+    "Vanaha Bavdhan 1000-Acre Township: Vanaha Golfland vs Vanaha Springs Investment Analysis 2026",
+    "Shapoorji Pallonji Treetopia Purandar NA Plots: Airport Corridor Appreciation & 7/12 Checklist",
+    "Joyville Hadapsar Annexe, Celestia & Skyluxe Edition: East Pune Ready vs New Launch ROI 2026",
+    "NRI Guide: Buying Shapoorji Pallonji Homes in Pune Under RBI FEMA 2026"
 ];
 
 async function generateBlog() {

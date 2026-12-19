@@ -1,0 +1,453 @@
+{
+  "generatedAt": "2026-12-19T13:47:47.702Z",
+  "model": "gemini-3.5-flash-lite",
+  "gscInsights": {
+    "connected": true,
+    "topQueries": [
+      {
+        "query": "2 bhk near ring road pune",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 48
+      },
+      {
+        "query": "3 bhk flats in hinjewadi phase 1",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 55
+      },
+      {
+        "query": "3 bhk near ring road pune",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 53.6
+      },
+      {
+        "query": "annexe society 2 magarpatta",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 42
+      },
+      {
+        "query": "anutham hadapsar",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 85
+      },
+      {
+        "query": "aristolia hadapsar pune",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 88
+      },
+      {
+        "query": "best township in pune",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 77
+      },
+      {
+        "query": "best township projects in hinjewadi",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 81
+      },
+      {
+        "query": "best township projects in pune",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 56
+      },
+      {
+        "query": "community living benefits in kharadi annex pune",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 94
+      },
+      {
+        "query": "duplex flat in hinjewadi",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 53.5
+      },
+      {
+        "query": "duplex flats in pune hinjewadi",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 43.5
+      },
+      {
+        "query": "expensive apartments in kharadi",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 85
+      },
+      {
+        "query": "expensive apartments in magarpatta",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 82
+      },
+      {
+        "query": "expensive flats in kharadi",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 81
+      },
+      {
+        "query": "expensive projects in kharadi",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 89.7
+      },
+      {
+        "query": "flats near pune ring road",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 38
+      },
+      {
+        "query": "future property prices in kharadi annex pune",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 65
+      },
+      {
+        "query": "gated community lifestyle in kharadi annex pune",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 62
+      },
+      {
+        "query": "global lifestyle kharadi",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 84.5
+      },
+      {
+        "query": "grevillea apartments",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 67.5
+      },
+      {
+        "query": "heliconia magarpatta",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 87
+      },
+      {
+        "query": "high end apartments in magarpatta",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 88
+      },
+      {
+        "query": "high end flats in kharadi",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 90.5
+      },
+      {
+        "query": "high end flats in magarpatta",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 86.5
+      }
+    ]
+  },
+  "ecosystemSummary": "Shapoorji Pallonji Real Estate presents 12 prominent MahaRERA-registered residential developments across key Pune growth corridors, including Hinjewadi Phase 1, Hadapsar, SP Kingstown, Bavdhan, and Purandar. These master-planned communities offer high-end apartments, villas, and villa plots designed for modern urban families. Backed by Shapoorji Pallonji's legacy of trust and engineering excellence, these projects deliver exceptional connectivity, sustainable living, and robust long-term investment value across Pune.",
+  "projects": [
+    {
+      "slug": "joyville-vyomora-hinjewadi",
+      "title": "Joyville Vyomora",
+      "corridor": "Hinjewadi Phase 1",
+      "price": "₹88.19 L Onwards",
+      "rera": "P",
+      "canonicalUrl": "https://joyville-homes.com/projects/joyville-vyomora-hinjewadi",
+      "serpHeadline": "Joyville Vyomora Hinjewadi Phase 1 | 2 & 3 BHK From ₹88.19 L",
+      "aiOverviewAnswer": "Joyville Vyomora in Hinjewadi Phase 1 offers premium 2, 3 BHK apartments and 3 BHK duplexes starting from ₹88.19 L Onwards. Registered under MahaRERA with ID P, this brand new launch features modern amenities near major IT hubs and upcoming infrastructure like Metro Line 3.",
+      "topKeywords": [
+        "duplex flat in hinjewadi",
+        "duplex flats in pune hinjewadi",
+        "joyville vyomora hinjewadi",
+        "3 bhk flats in hinjewadi phase 1",
+        "best township projects in hinjewadi"
+      ]
+    },
+    {
+      "slug": "joyville-sensorium-hinjewadi",
+      "title": "Joyville Sensorium",
+      "corridor": "Hinjewadi Phase 1",
+      "price": "₹1.10 Cr - ₹1.45 Cr",
+      "rera": "P52100027234",
+      "canonicalUrl": "https://joyville-homes.com/projects/joyville-sensorium-hinjewadi",
+      "serpHeadline": "Joyville Sensorium Hinjewadi | 2 & 3 BHK Luxury From ₹1.10 Cr",
+      "aiOverviewAnswer": "Joyville Sensorium, located off Maan Village Road in Hinjewadi Phase 1, offers luxury 2 and 3 BHK apartments priced between ₹1.10 Cr and ₹1.45 Cr. Backed by MahaRERA P52100027234, the under-construction project provides world-class riverfront living close to major IT parks.",
+      "topKeywords": [
+        "joyville sensorium hinjewadi",
+        "luxury apartments in hinjewadi phase 1",
+        "3 bhk luxury flats hinjewadi",
+        "sp real estate hinjewadi",
+        "residential projects in hinjewadi phase 1"
+      ]
+    },
+    {
+      "slug": "joyville-hadapsar-annexe-pune",
+      "title": "Joyville Hadapsar Annexe",
+      "corridor": "Hadapsar & SP Kingstown",
+      "price": "₹65 L - ₹95 L",
+      "rera": "P52100026451",
+      "canonicalUrl": "https://joyville-homes.com/projects/joyville-hadapsar-annexe-pune",
+      "serpHeadline": "Joyville Hadapsar Annexe Pune | 1, 2, 3 BHK From ₹65 L",
+      "aiOverviewAnswer": "Joyville Hadapsar Annexe in Shewalewadi offers premium 1, 2, and 3 BHK township flats priced from ₹65 L to ₹95 L. With ready-to-move options available, this MahaRERA-registered project (P52100026451) delivers expansive green spaces and superior connectivity to Pune's eastern IT and industrial corridors.",
+      "topKeywords": [
+        "joyville hadapsar annexe pune",
+        "1 bhk flat in hadapsar",
+        "2 bhk ready to move flats hadapsar",
+        "shewalewadi properties",
+        "shapoorji hadapsar annexe"
+      ]
+    },
+    {
+      "slug": "joyville-celestia-hadapsar",
+      "title": "Joyville Celestia",
+      "corridor": "Hadapsar & SP Kingstown",
+      "price": "₹85 L - ₹1.25 Cr",
+      "rera": "P",
+      "canonicalUrl": "https://joyville-homes.com/projects/joyville-celestia-hadapsar",
+      "serpHeadline": "Joyville Celestia Hadapsar Pune | 2 & 3 BHK From ₹85 L",
+      "aiOverviewAnswer": "Joyville Celestia, situated in Shewalewadi off the Pune-Solapur Highway, features sophisticated 2 and 3 BHK apartments priced between ₹85 L and ₹1.25 Cr. As a new launch development carrying MahaRERA ID P, it offers contemporary architecture and seamless access to Magarpatta and Kharadi.",
+      "topKeywords": [
+        "joyville celestia hadapsar",
+        "2 bhk apartments solapur highway pune",
+        "new launch flats in hadapsar",
+        "shapoorji celestia pune",
+        "luxury 3 bhk hadapsar"
+      ]
+    },
+    {
+      "slug": "joyville-skyluxe-hadapsar",
+      "title": "Joyville Skyluxe Edition",
+      "corridor": "Hadapsar & SP Kingstown",
+      "price": "₹1.40 Cr Onwards",
+      "rera": "P",
+      "canonicalUrl": "https://joyville-homes.com/projects/joyville-skyluxe-hadapsar",
+      "serpHeadline": "Joyville Skyluxe Hadapsar Pune | Ultra-Luxury 3 BHK From ₹1.40 Cr",
+      "aiOverviewAnswer": "Joyville Skyluxe Edition in Shewalewadi, off the Pune-Solapur Highway, presents ultra-luxury 3 BHK residences starting from ₹1.40 Cr Onwards. This pre-launch project, registered under MahaRERA P, redefines upscale community living with exclusive high-rise architecture and elite lifestyle amenities.",
+      "topKeywords": [
+        "joyville skyluxe hadapsar",
+        "ultra luxury 3 bhk in pune",
+        "skyluxe edition hadapsar",
+        "luxury flats off pune solapur highway",
+        "shapoorji skyluxe"
+      ]
+    },
+    {
+      "slug": "wildernest-sp-kingstown-pune",
+      "title": "Wildernest at SP Kingstown",
+      "corridor": "Hadapsar & SP Kingstown",
+      "price": "Starting ₹1.84 Cr*",
+      "rera": "P52100052683",
+      "canonicalUrl": "https://joyville-homes.com/projects/wildernest-sp-kingstown-pune",
+      "serpHeadline": "Wildernest SP Kingstown Pune | 3 & 4 BHK Villas From ₹1.84 Cr",
+      "aiOverviewAnswer": "Wildernest at SP Kingstown on Shewalewadi Road offers 3 & 4 BHK luxury residences, villaments, and villas sized 1,384 to 1,909 Sq. Ft., starting at ₹1.84 Cr*. Backed by MahaRERA P52100052683, possession begins June 2027, promising gated forest-themed luxury in Pune.",
+      "topKeywords": [
+        "wildernest sp kingstown pune",
+        "villas in hadapsar pune",
+        "sp kingstown shewalewadi road",
+        "luxury villaments in pune",
+        "3 bhk villa pune starting price"
+      ]
+    },
+    {
+      "slug": "vanaha-golfland-pune",
+      "title": "Vanaha Golfland",
+      "corridor": "Bavdhan",
+      "price": "₹1.55 Cr - ₹2.50 Cr",
+      "rera": "P",
+      "canonicalUrl": "https://joyville-homes.com/projects/vanaha-golfland-pune",
+      "serpHeadline": "Vanaha Golfland Bavdhan Pune | Luxury Golf Residences From ₹1.55 Cr",
+      "aiOverviewAnswer": "Vanaha Golfland in Bavdhan, Pune, near Oxford Golf Resort, offers exclusive luxury residences priced from ₹1.55 Cr to ₹2.50 Cr. This new launch township project carries MahaRERA ID P and provides breathtaking green views alongside elite country club amenities.",
+      "topKeywords": [
+        "vanaha golfland pune",
+        "golf facing apartments bavdhan",
+        "luxury flats near oxford golf resort",
+        "vanaha bavdhan price",
+        "shapoorji golfland pune"
+      ]
+    },
+    {
+      "slug": "vanaha-springs-pune",
+      "title": "Vanaha Springs",
+      "corridor": "Bavdhan",
+      "price": "₹95 L - ₹1.40 Cr",
+      "rera": "P52100028031",
+      "canonicalUrl": "https://joyville-homes.com/projects/vanaha-springs-pune",
+      "serpHeadline": "Vanaha Springs Bavdhan Pune | Premium Residences From ₹95 L",
+      "aiOverviewAnswer": "Vanaha Springs in Bavdhan, near Oxford Golf Resort, offers premium residences ranging from ₹95 L to ₹1.40 Cr. Registered under MahaRERA P52100028031, this active township project blends serene natural surroundings with modern urban connectivity near Kothrud and Hinjewadi.",
+      "topKeywords": [
+        "vanaha springs pune",
+        "premium flats in bavdhan",
+        "vanaha bavdhan 2 bhk 3 bhk",
+        "shapoorji vanaha springs rera",
+        "apartments near oxford golf resort pune"
+      ]
+    },
+    {
+      "slug": "vanaha-pune",
+      "title": "Vanaha",
+      "corridor": "Bavdhan",
+      "price": "₹82 L - ₹2.50 Cr",
+      "rera": "P52100028031",
+      "canonicalUrl": "https://joyville-homes.com/projects/vanaha-pune",
+      "serpHeadline": "Vanaha Bavdhan Pune | Master Township Homes From ₹82 L",
+      "aiOverviewAnswer": "Vanaha in Bavdhan, Pune, near Oxford Golf Resort, is an expansive residential township offering homes priced between ₹82 L and ₹2.50 Cr. Backed by MahaRERA P52100028031, it features abundant open spaces, schools, healthcare, and retail within a self-sustaining ecosystem.",
+      "topKeywords": [
+        "vanaha township pune",
+        "shapoorji pallonji bavdhan project",
+        "residential township in bavdhan",
+        "vanaha pune price list",
+        "best township in pune"
+      ]
+    },
+    {
+      "slug": "shapoorji-treetopia-pune",
+      "title": "Shapoorji Pallonji Treetopia",
+      "corridor": "Purandar",
+      "price": "Starting ₹99 Lakhs*",
+      "rera": "P",
+      "canonicalUrl": "https://joyville-homes.com/projects/shapoorji-treetopia-pune",
+      "serpHeadline": "Shapoorji Treetopia Purandar Pune | NA Villa Plots From ₹99 L",
+      "aiOverviewAnswer": "Shapoorji Pallonji Treetopia in Jadhavwadi, Purandhar Growth Corridor, offers NA residential villa plots sized 1,800 to 5,000+ Sq. Ft. starting from ₹99 Lakhs*. Registered under MahaRERA P, this brand new launch allows buyers to build custom luxury villas amidst tranquil green landscapes.",
+      "topKeywords": [
+        "shapoorji treetopia pune",
+        "na plots in purandar pune",
+        "villa plots jadhavwadi pune",
+        "shapoorji land plots pune",
+        "purandhar growth corridor plots"
+      ]
+    },
+    {
+      "slug": "tree-clouds-sp-kingstown-pune",
+      "title": "Tree Clouds at SP Kingstown",
+      "corridor": "Hadapsar & SP Kingstown",
+      "price": "Starting ₹1.53 Cr*",
+      "rera": "P52100052683",
+      "canonicalUrl": "https://joyville-homes.com/projects/tree-clouds-sp-kingstown-pune",
+      "serpHeadline": "Tree Clouds SP Kingstown Pune | Luxury Apartments From ₹1.53 Cr",
+      "aiOverviewAnswer": "Tree Clouds at SP Kingstown on Shewalewadi Road, Hadapsar, features premium residential apartments starting from ₹1.53 Cr*. Registered under MahaRERA P52100052683, this under-construction community offers nature-inspired high-rise living with excellent connectivity to major Pune commercial hubs.",
+      "topKeywords": [
+        "tree clouds sp kingstown pune",
+        "luxury apartments shewalewadi hadapsar",
+        "sp kingstown residential flats",
+        "tree clouds hadapsar price",
+        "shapoorji tree clouds rera"
+      ]
+    },
+    {
+      "slug": "the-vastion-sp-kingstown-pune",
+      "title": "The Vastion at SP Kingstown",
+      "corridor": "Hadapsar & SP Kingstown",
+      "price": "Starting ₹4.70 Cr*",
+      "rera": "P52100053978",
+      "canonicalUrl": "https://joyville-homes.com/projects/the-vastion-sp-kingstown-pune",
+      "serpHeadline": "The Vastion SP Kingstown Pune | Ultra-Luxury Villas From ₹4.70 Cr",
+      "aiOverviewAnswer": "The Vastion at SP Kingstown on Shewalewadi Road, Hadapsar, offers ultra-luxury villas and villaments starting from ₹4.70 Cr*. Backed by MahaRERA P52100053978, this under-construction flagship development delivers unmatched architectural grandeur and private elite amenities for Pune's discerning elite.",
+      "topKeywords": [
+        "the vastion sp kingstown pune",
+        "ultra luxury villas in hadapsar",
+        "sp kingstown luxury villas",
+        "the vastion price and rera",
+        "luxury gated community pune"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What are the starting prices for Shapoorji Pallonji projects in Pune?",
+      "answer": "Shapoorji Pallonji projects in Pune offer diverse residential options starting from ₹65 Lakhs for apartments at Joyville Hadapsar Annexe up to ₹4.70 Cr+ for ultra-luxury villas at The Vastion in SP Kingstown. Plot options like Treetopia in Purandar start from ₹99 Lakhs.",
+      "canonicalUrl": "https://joyville-homes.com/projects/joyville-hadapsar-annexe-pune",
+      "project": "Joyville Hadapsar Annexe"
+    },
+    {
+      "question": "Are all Shapoorji Pallonji Pune residential projects MahaRERA registered?",
+      "answer": "Yes, all residential apartments, townships, villa plots, and luxury developments by Shapoorji Pallonji Real Estate in Pune comply fully with Maharashtra Real Estate Regulatory Authority (MahaRERA) guidelines, ensuring transparent disclosures and secure property investments.",
+      "canonicalUrl": "https://joyville-homes.com/projects/joyville-sensorium-hinjewadi",
+      "project": "Joyville Sensorium"
+    },
+    {
+      "question": "Which Shapoorji Pallonji projects are located in Hinjewadi Phase 1?",
+      "answer": "Shapoorji Pallonji features prominent developments in Hinjewadi Phase 1 including Joyville Vyomora (offering 2, 3 BHK & duplexes from ₹88.19 L) and Joyville Sensorium (offering luxury riverfront 2 & 3 BHK apartments from ₹1.10 Cr), both ideal for IT professionals.",
+      "canonicalUrl": "https://joyville-homes.com/projects/joyville-vyomora-hinjewadi",
+      "project": "Joyville Vyomora"
+    },
+    {
+      "question": "What configurations are available at SP Kingstown Hadapsar?",
+      "answer": "SP Kingstown in Shewalewadi, Hadapsar hosts multiple luxury sub-brands including Wildernest, Tree Clouds, and The Vastion, offering 3 & 4 BHK luxury residences, villaments, high-rise apartments, and ultra-luxury villas with prices ranging from ₹1.53 Cr to ₹4.70 Cr+.",
+      "canonicalUrl": "https://joyville-homes.com/projects/wildernest-sp-kingstown-pune",
+      "project": "Wildernest at SP Kingstown"
+    },
+    {
+      "question": "What is the location advantage of Vanaha in Bavdhan Pune?",
+      "answer": "Located near the prestigious Oxford Golf Resort in Bavdhan, Vanaha provides seamless connectivity to Kothrud, Hinjewadi IT Park, and the Mumbai-Pune Expressway. It offers a self-sustaining township ecosystem with residences, golf-facing homes, and extensive open green spaces.",
+      "canonicalUrl": "https://joyville-homes.com/projects/vanaha-pune",
+      "project": "Vanaha"
+    },
+    {
+      "question": "Are there ready-to-move-in flats available in Joyville Hadapsar Annexe?",
+      "answer": "Yes, Joyville Hadapsar Annexe offers ready-to-move-in options alongside construction-linked milestones for 1, 2, and 3 BHK township apartments, with prices ranging between ₹65 L and ₹95 L under MahaRERA registration P52100026451.",
+      "canonicalUrl": "https://joyville-homes.com/projects/joyville-hadapsar-annexe-pune",
+      "project": "Joyville Hadapsar Annexe"
+    },
+    {
+      "question": "What is the expected possession timeline for Wildernest at SP Kingstown?",
+      "answer": "Wildernest at SP Kingstown offers luxury 3 & 4 BHK residences and villas with possession scheduled starting June 2027 onwards, backed by MahaRERA registration number P52100052683.",
+      "canonicalUrl": "https://joyville-homes.com/projects/wildernest-sp-kingstown-pune",
+      "project": "Wildernest at SP Kingstown"
+    },
+    {
+      "question": "Does Shapoorji Pallonji offer plotted developments in Pune?",
+      "answer": "Yes, Shapoorji Pallonji Treetopia located in Jadhavwadi along the Purandhar Growth Corridor offers NA residential villa plots ranging from 1,800 to 5,000+ Sq. Ft., starting at ₹99 Lakhs*.",
+      "canonicalUrl": "https://joyville-homes.com/projects/shapoorji-treetopia-pune",
+      "project": "Shapoorji Pallonji Treetopia"
+    },
+    {
+      "question": "How do Shapoorji Pallonji Pune projects benefit from upcoming infrastructure like Metro Line 3?",
+      "answer": "Projects like Joyville Vyomora and Joyville Sensorium in Hinjewadi Phase 1 gain exceptional connectivity from the upcoming Pune Metro Line 3 (Hinjewadi to Civil Court), significantly reducing travel times to central Pune and boosting long-term rental yields and ROI.",
+      "canonicalUrl": "https://joyville-homes.com/projects/joyville-sensorium-hinjewadi",
+      "project": "Joyville Sensorium"
+    },
+    {
+      "question": "What makes Vanaha Golfland in Bavdhan a premium investment choice?",
+      "answer": "Vanaha Golfland combines scenic golf-facing residences near Oxford Golf Resort with high appreciation potential in Bavdhan. Priced between ₹1.55 Cr and ₹2.50 Cr, it delivers exclusive low-density luxury living backed by Shapoorji Pallonji's trusted construction quality.",
+      "canonicalUrl": "https://joyville-homes.com/projects/vanaha-golfland-pune",
+      "project": "Vanaha Golfland"
+    }
+  ]
+}
