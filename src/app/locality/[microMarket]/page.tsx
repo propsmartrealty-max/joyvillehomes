@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { projects } from '@/data/projects';
 import { blogs } from '@/data/blogs';
 import { localities } from '@/data/localities';
+import geminiPuneSeo from '@/data/gemini-pune-seo.json';
+import marketIntelligence from '@/data/latest-market-intelligence.json';
 import Link from 'next/link';
 import Image from 'next/image';
 import { 
@@ -449,6 +451,47 @@ export default async function LocalityPage({
                 avgPpsf={parseInt(locality.avgPricePerSqFt.replace(/[^0-9]/g, ''))} 
                 yoyGrowth={locality.yoyAppreciation} 
             />
+
+            {/* 2026 Gemini Market Intelligence & Corridor AI Overview */}
+            {(() => {
+                const corridorSignal = marketIntelligence.report.corridor_signals.find((c) =>
+                    c.corridor.toLowerCase().includes(locality.name.toLowerCase().split(' ')[0])
+                );
+                const matchingGeminiProjects = geminiPuneSeo.projects.filter((gp) =>
+                    localProjects.some((lp) => lp.slug === gp.slug)
+                );
+                if (!corridorSignal && matchingGeminiProjects.length === 0) return null;
+                return (
+                    <section className="max-w-7xl mx-auto px-6 mt-14 mb-10">
+                        <div className="bg-white border border-[#C5A059]/25 p-8 rounded-sm shadow-sm">
+                            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span className="text-[10px] tracking-[0.2em] uppercase text-[#1D4F9C] font-bold">
+                                    2026 Gemini Pune Intelligence • {locality.name}
+                                </span>
+                                <Link href="/flats-in-pune" className="text-xs font-semibold text-[#1D4F9C] hover:underline">
+                                    Compare All Flats in Pune →
+                                </Link>
+                            </div>
+                            {corridorSignal && (
+                                <p className="text-sm text-[#323334]/85 leading-relaxed mb-5">
+                                    <strong>{corridorSignal.corridor}:</strong> YoY Appreciation {corridorSignal.yoy_appreciation} | Rental Yield {corridorSignal.rental_yield}. Catalyst: {corridorSignal.key_catalyst}.
+                                </p>
+                            )}
+                            {matchingGeminiProjects.length > 0 && (
+                                <div className="grid md:grid-cols-3 gap-4">
+                                    {matchingGeminiProjects.map((gp) => (
+                                        <Link key={gp.slug} href={`/projects/${gp.slug}`} className="block p-4 bg-[#F7F5F0] border border-[#C5A059]/15 hover:border-[#1D4F9C] rounded-sm transition-colors">
+                                            <div className="text-sm font-serif font-semibold text-[#1D4F9C] mb-1">{gp.title}</div>
+                                            <div className="text-xs font-semibold text-[#323334] mb-2">{gp.price} • {gp.rera}</div>
+                                            <p className="text-xs text-[#323334]/80 line-clamp-3">{gp.aiOverviewAnswer}</p>
+                                        </Link>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    </section>
+                );
+            })()}
 
             {/* Property Type Matrix for SEO Connectivity */}
             <section className="max-w-7xl mx-auto px-6 mb-20 mt-20" id="property-types">

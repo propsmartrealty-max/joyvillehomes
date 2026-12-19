@@ -75,6 +75,14 @@ export default function ProjectsPortfolio() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
             <div className="max-w-7xl mx-auto px-6 pt-32">
                 <Breadcrumbs items={[{ label: 'Projects Portfolio', href: '/projects' }]} />
+                <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-[#323334]/80">
+                    <a href="/flats-in-pune" className="font-semibold text-[#1D4F9C] hover:underline">
+                        Browse Flats in Pune (1, 2 &amp; 3 BHK) →
+                    </a>
+                    <a href="/pune-real-estate-market" className="font-semibold text-[#1D4F9C] hover:underline">
+                        2026 Pune Market Intelligence &amp; ROI →
+                    </a>
+                </div>
             </div>
             <ProjectsPortfolioClient />
             <ShapoorjiPuneMasterSweep />

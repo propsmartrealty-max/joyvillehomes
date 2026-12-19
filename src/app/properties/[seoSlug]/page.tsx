@@ -12,6 +12,8 @@ import LiveActivityFeed from '@/components/LiveActivityFeed';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { KEYWORD_MATRIX, SITE_WIDE_HARDENED_KEYWORDS } from '@/data/KeywordIntelligence';
 import { SEO_ROUTES } from '@/data/seo-routes';
+import geminiPuneSeo from '@/data/gemini-pune-seo.json';
+import marketIntelligence from '@/data/latest-market-intelligence.json';
 import SemanticSynthesizer from '@/components/SemanticSynthesizer';
 import { parsePriceRangeToINR } from '@/utils/seo-utils';
 
@@ -629,6 +631,31 @@ export default async function ProgrammaticSEOPage({ params }: { params: Promise<
             )}
 
             <div className="max-w-7xl mx-auto px-6 mt-12 mb-12">
+                <div className="mb-8 p-6 bg-white border border-[#C5A059]/25 rounded-sm shadow-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#1D4F9C]">
+                            Shapoorji Pallonji Pune 2026 Intelligence
+                        </span>
+                        <Link href="/flats-in-pune" className="text-xs font-semibold text-[#1D4F9C] hover:underline">
+                            Explore All Shapoorji Pallonji Flats in Pune →
+                        </Link>
+                    </div>
+                    <p className="text-sm text-[#323334]/80 leading-relaxed mb-4">
+                        {marketIntelligence.report.executive_summary}
+                    </p>
+                    <div className="grid md:grid-cols-3 gap-4">
+                        {geminiPuneSeo.projects
+                            .filter((gp) => matchedProjects.some((mp) => mp.slug === gp.slug))
+                            .slice(0, 3)
+                            .map((gp) => (
+                                <Link key={gp.slug} href={`/projects/${gp.slug}`} className="block p-4 bg-[#F7F5F0] border border-[#C5A059]/15 hover:border-[#1D4F9C] rounded-sm transition-colors">
+                                    <div className="text-sm font-serif font-semibold text-[#1D4F9C] mb-1">{gp.title}</div>
+                                    <div className="text-xs font-semibold text-[#323334] mb-1">{gp.price} • {gp.rera}</div>
+                                    <p className="text-xs text-[#323334]/80 line-clamp-2">{gp.aiOverviewAnswer}</p>
+                                </Link>
+                            ))}
+                    </div>
+                </div>
                 <IntentLinkCluster />
             </div>
 
