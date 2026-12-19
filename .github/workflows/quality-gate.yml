@@ -6,10 +6,14 @@ on:
   pull_request:
     branches: [ "main" ]
 
+concurrency:
+  group: quality-gate-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -28,6 +32,43 @@ jobs:
 
       - name: Lint Code
         run: npx eslint .
+
+      - name: SEO Title & Agent Manifest Integrity Guard
+        run: |
+          npx tsx -e "
+          import { SEO_ROUTES } from './src/data/seo-routes';
+          let over60 = 0;
+          SEO_ROUTES.forEach(r => {
+            let t = r.title
+              .replace(/\s*\|\s*Shapoorji Pallonji Joyville/g, '')
+              .replace(/\s*—\s*Shapoorji Treetopia Pune/g, ' | Treetopia')
+              .replace(/\s*—\s*Hinjewadi & Bavdhan\s*\|\s*Shapoorji Pallonji/g, ' | Pune West')
+              .replace(/\s*\|\s*Shapoorji Pallonji/g, '')
+              .replace(/\s*\|\s*Joyville Hadapsar Annexe/g, ' | Hadapsar')
+              .replace(/\s*\|\s*Joyville Hadapsar/g, ' | Hadapsar')
+              .replace(/\s*\|\s*Joyville Pune/g, '')
+              .trim();
+            if (t.length > 60) {
+              const s = t.lastIndexOf(' ', 58);
+              if (s > 35) t = t.substring(0, s).replace(/\s*[-—|:]\s*$/, '').trim();
+            }
+            if (t.length > 60) { console.error('Title >60:', t); over60++; }
+          });
+          if (over60 > 0) process.exit(1);
+          console.log('Verified all', SEO_ROUTES.length, 'SEO_ROUTES titles <= 60 chars.');
+          "
+          node -e "
+          const fs = require('fs');
+          [
+            'public/.well-known/api-catalog',
+            'public/.well-known/openid-configuration',
+            'public/.well-known/oauth-authorization-server',
+            'public/.well-known/jwks.json',
+            'public/.well-known/mcp/server-card.json',
+            'public/.well-known/agent-card.json'
+          ].forEach(f => JSON.parse(fs.readFileSync(f, 'utf8')));
+          console.log('All .well-known JSON manifests valid.');
+          "
 
       - name: Build Verification
         run: npm run build

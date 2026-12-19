@@ -2,15 +2,19 @@ name: Apex SEO Automation Engine
 
 on:
   schedule:
-    # Runs at midnight every day
+    # Runs at midnight UTC every day (rotates 200 URLs/day across Google Indexing API + GSC + IndexNow + WebSub)
     - cron: '0 0 * * *'
   workflow_dispatch: # Allows manual trigger from the GitHub UI
+
+concurrency:
+  group: apex-seo-engine
+  cancel-in-progress: false
 
 jobs:
   index-urls:
     runs-on: ubuntu-latest
     permissions:
-      contents: write # Required to commit the last-indexing.json state back
+      contents: write # Required to commit the updated last-indexing.json state back
 
     steps:
       - name: Checkout Repository
@@ -25,7 +29,7 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Create Service Account JSON
+      - name: Restore Google Service Account Credentials
         env:
           GCP_SERVICE_ACCOUNT_JSON: ${{ secrets.GCP_SERVICE_ACCOUNT_JSON }}
         run: |
@@ -35,29 +39,30 @@ jobs:
           fi
           echo "$GCP_SERVICE_ACCOUNT_JSON" > service_account.json
 
-      - name: Execute Google Indexing API Sweep
-        run: npm run index
+      - name: Execute Enterprise Google Indexing, GSC & IndexNow Suite
+        run: npm run index:inspect
         continue-on-error: true
-
-      - name: Ping IndexNow for Bing and Yandex
-        run: curl -X POST https://joyville-homes.com/api/indexnow -H "Authorization: Bearer dev_secret"
 
       - name: Automated Off-Page SEO Blaster
         run: npm run blast
+        continue-on-error: true
 
       - name: AI Autonomous Content Syndicator
         run: npm run syndicate
+        continue-on-error: true
         env:
           DEV_TO_API_KEY: ${{ secrets.DEV_TO_API_KEY }}
 
       - name: AI Market Intelligence Scraper
         run: npm run intelligence
-      - name: Commit Updated Indexing State
+        continue-on-error: true
+
+      - name: Cleanup Credentials & Commit Updated Indexing State
         run: |
+          rm -f service_account.json
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          
-          # Check if last-indexing.json has been modified
+
           if git diff --exit-code --quiet last-indexing.json; then
             echo "No new URLs indexed. State is unchanged."
           else
