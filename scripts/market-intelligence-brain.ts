@@ -98,17 +98,24 @@ Return ONLY valid JSON (no markdown fences) matching this exact schema:
 }`;
 
         try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 20000);
             const response = await fetch(
-                `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
+                'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
                 {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    signal: controller.signal,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-goog-api-key': apiKey
+                    },
                     body: JSON.stringify({
                         contents: [{ parts: [{ text: prompt }] }],
                         generationConfig: { responseMimeType: 'application/json' }
                     })
                 }
             );
+            clearTimeout(timer);
             if (response.ok) {
                 const data = (await response.json()) as {
                     candidates?: { content?: { parts?: { text?: string }[] } }[];

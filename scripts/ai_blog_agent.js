@@ -119,11 +119,17 @@ topicID: ${JSON.stringify(cluster.topicID)}
    - A concise ## Key Takeaways & Buyer Checklist section at the end.
 3. Output ONLY the YAML frontmatter and Markdown body. Do not wrap in code fences.`;
 
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
     const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
+        'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
         {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
+            headers: {
+                'Content-Type': 'application/json',
+                'x-goog-api-key': apiKey
+            },
             body: JSON.stringify({
                 contents: [{ parts: [{ text: prompt }] }],
                 systemInstruction: {
@@ -132,6 +138,7 @@ topicID: ${JSON.stringify(cluster.topicID)}
             })
         }
     );
+    clearTimeout(timer);
 
     const data = await response.json();
     if (data.error) {

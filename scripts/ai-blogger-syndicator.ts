@@ -47,16 +47,23 @@ tags: ["realestate", "pune", "investment", "architecture"]
 - Output ONLY the frontmatter and markdown.`;
 
         try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 20000);
             const res = await fetch(
-                `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
+                'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
                 {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    signal: controller.signal,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-goog-api-key': apiKey
+                    },
                     body: JSON.stringify({
                         contents: [{ parts: [{ text: prompt }] }]
                     })
                 }
             );
+            clearTimeout(timer);
             if (res.ok) {
                 const data: any = await res.json();
                 const text = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();

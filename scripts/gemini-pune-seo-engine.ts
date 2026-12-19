@@ -155,17 +155,24 @@ Generate ONLY valid JSON matching this schema:
 Include ALL 12 projects in "projects" and 10 high-intent FAQs in "faqs".`;
 
         try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 20000);
             const res = await fetch(
-                `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
+                'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
                 {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    signal: controller.signal,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-goog-api-key': apiKey,
+                    },
                     body: JSON.stringify({
                         contents: [{ parts: [{ text: prompt }] }],
                         generationConfig: { responseMimeType: 'application/json' },
                     }),
                 }
             );
+            clearTimeout(timer);
             if (res.ok) {
                 const data = (await res.json()) as {
                     candidates?: { content?: { parts?: { text?: string }[] } }[];
