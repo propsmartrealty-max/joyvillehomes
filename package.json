@@ -9,6 +9,7 @@
     "lint": "next lint",
     "index": "npx tsx scripts/google-indexing-api.ts",
     "index:google": "npx tsx scripts/enterprise-google-indexing.ts",
+    "index:inspect": "npx tsx scripts/enterprise-google-indexing.ts --inspect",
     "index:all": "npx tsx scripts/enterprise-google-indexing.ts && node scripts/ping-search-engines.mjs",
     "ping:search": "node scripts/ping-search-engines.mjs",
     "blog:generate": "node scripts/ai_blog_agent.js",

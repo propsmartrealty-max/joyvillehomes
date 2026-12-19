@@ -336,19 +336,62 @@ async function submitSitemapsViaGSC(authClient: any) {
     ];
 
     console.log(`\n📋 [Google Search Console API] Submitting ${sitemaps.length} sitemaps directly...`);
+    const gscSiteUrl = 'sc-domain:joyville-homes.com';
     for (const sm of sitemaps) {
       try {
         await webmasters.sitemaps.submit({
-          siteUrl: SITE_URL,
+          siteUrl: gscSiteUrl,
           feedpath: sm,
         });
-        console.log(`   ✅ [GSC API] Sitemap registered: ${sm}`);
+        console.log(`   ✅ [GSC API] Sitemap registered (${gscSiteUrl}): ${sm}`);
       } catch (err: any) {
         console.warn(`   ℹ️ [GSC API] Sitemap submission note (${sm}): ${err.message}`);
       }
     }
   } catch (err: any) {
     console.warn(`⚠️ Google Search Console API submission skipped: ${err.message}`);
+  }
+}
+
+/**
+ * 6b. Google Search Console URL Inspection API (Live Index Coverage Audit)
+ */
+async function inspectUrlsViaGSC(authClient: any, urls: string[]) {
+  try {
+    const searchconsole = google.searchconsole({ version: 'v1', auth: authClient });
+    const gscSiteUrl = 'sc-domain:joyville-homes.com';
+    const report: any[] = [];
+
+    console.log(`\n🔍 [GSC URL Inspection API] Auditing ${urls.length} priority URLs...`);
+    for (const url of urls) {
+      try {
+        const res = await searchconsole.urlInspection.index.inspect({
+          requestBody: {
+            inspectionUrl: url,
+            siteUrl: gscSiteUrl,
+          },
+        });
+        const idx = res.data.inspectionResult?.indexStatusResult;
+        const entry = {
+          url,
+          verdict: idx?.verdict || 'UNKNOWN',
+          coverageState: idx?.coverageState || 'UNKNOWN',
+          lastCrawlTime: idx?.lastCrawlTime || null,
+          googleCanonical: idx?.googleCanonical || null,
+        };
+        report.push(entry);
+        console.log(`   🔎 [GSC] ${url} -> ${entry.verdict} (${entry.coverageState})`);
+      } catch (err: any) {
+        console.warn(`   ⚠️ [GSC Inspection] ${url}: ${err.message}`);
+      }
+    }
+
+    const reportPath = path.join(process.cwd(), '.cache', 'gsc-inspection-report.json');
+    fs.mkdirSync(path.dirname(reportPath), { recursive: true });
+    fs.writeFileSync(reportPath, JSON.stringify({ timestamp: new Date().toISOString(), report }, null, 2));
+    console.log(`   📄 GSC Inspection report saved to ${reportPath}`);
+  } catch (err: any) {
+    console.warn(`⚠️ GSC URL Inspection skipped: ${err.message}`);
   }
 }
 
@@ -511,6 +554,11 @@ export async function runEnterpriseIndexing(options: EnterpriseIndexingOptions =
       // Submit sitemaps via GSC API
       await submitSitemapsViaGSC(authClient);
 
+      // Optional: Inspect top priority URLs via GSC URL Inspection API
+      if (options.inspectUrls) {
+        await inspectUrlsViaGSC(authClient, matrix.tier1.slice(0, 10));
+      }
+
       // Select URLs to submit via Google Indexing API
       // Priority algorithm: unsubmitted & newly created URLs first within each tier
       const prioritizeQueue = (urls: string[], tier: 1 | 2 | 3) => {
@@ -574,7 +622,8 @@ export async function runEnterpriseIndexing(options: EnterpriseIndexingOptions =
 
 // Direct execution CLI entrypoint
 if (require.main === module) {
-  runEnterpriseIndexing().catch((e) => {
+  const inspectUrls = process.argv.includes('--inspect');
+  runEnterpriseIndexing({ inspectUrls }).catch((e) => {
     console.error('Fatal Indexing Failure:', e);
     process.exit(1);
   });
