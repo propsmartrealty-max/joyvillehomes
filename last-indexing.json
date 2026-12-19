@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-19T11:02:52.422Z",
+  "timestamp": "2026-12-19T11:25:01.911Z",
   "totalCanonicalUrls": 334,
   "tierBreakdown": {
     "tier1": 71,
@@ -9,7 +9,7 @@
   "googleWebSubStatus": "Google WebSub Hub pinged (2/2 feeds accepted)",
   "googleIndexingApi": {
     "authenticated": true,
-    "successCount": 109,
+    "successCount": 0,
     "failCount": 1,
     "quotaReached": true
   },
