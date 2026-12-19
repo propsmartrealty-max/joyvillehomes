@@ -174,7 +174,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const programmaticRoutes: MetadataRoute.Sitemap = SEO_ROUTES
         .filter((route) => !redirectedSlugs.has(route.slug) && !route.slug.endsWith('-pune-price-list') && !route.slug.endsWith('-hinjewadi-price-list') && !route.slug.endsWith('-hadapsar-price-list'))
         .map((route) => {
-        const isHighIntent = route.slug.includes('wipro') || route.slug.includes('infosys') || route.slug.includes('tcs') || route.slug.includes('cognizant') || route.slug.includes('duplex') || route.slug.includes('cost-sheet') || route.slug.includes('possession') || route.slug.includes('villas');
+        const isHighIntent = route.slug.includes('wipro') || route.slug.includes('infosys') || route.slug.includes('tcs') || route.slug.includes('cognizant') || route.slug.includes('duplex') || route.slug.includes('cost-sheet') || route.slug.includes('possession') || route.slug.includes('villas') || route.slug.includes('floor-plans') || route.slug.includes('maharera') || route.slug.includes('amenities') || route.slug.includes('brochure') || route.slug.includes('sample-flat') || route.slug.includes('construction-update') || route.slug.includes('rental-yield') || route.slug.includes('nri-home-loan');
         return {
             url: `${baseUrl}/properties/${route.slug}`,
             lastModified: generalLastMod,
@@ -246,5 +246,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
         }))
     );
 
-    return [...baseRoutes, ...projectRoutes, ...blogRoutes, ...localityRoutes, ...programmaticRoutes, ...landmarkRoutes, ...authorRoutes, ...topicRoutes, ...regionalNRIRoutes, ...unitRoutes];
+    const projectInsiderRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
+        url: `${baseUrl}/projects/${project.slug}/insider`,
+        lastModified: capDate(project.lastDataAudit ? new Date(project.lastDataAudit) : generalLastMod),
+        changeFrequency: 'weekly',
+        priority: 0.88,
+    }));
+
+    return [...baseRoutes, ...projectRoutes, ...projectInsiderRoutes, ...blogRoutes, ...localityRoutes, ...programmaticRoutes, ...landmarkRoutes, ...authorRoutes, ...topicRoutes, ...regionalNRIRoutes, ...unitRoutes];
 }

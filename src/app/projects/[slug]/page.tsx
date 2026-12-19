@@ -1003,13 +1003,46 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                                 <p className="text-sm md:text-base text-[#323334]/85 leading-relaxed mb-4">
                                     {geminiProject.aiOverviewAnswer}
                                 </p>
-                                <div className="flex flex-wrap gap-2">
+                                <div className="flex flex-wrap gap-2 mb-5">
                                     {geminiProject.topKeywords.map((kw) => (
                                         <span key={kw} className="text-[11px] px-2.5 py-1 bg-[#F7F5F0] text-[#323334]/80 rounded-sm border border-[#C5A059]/15">
                                             {kw}
                                         </span>
                                     ))}
                                 </div>
+                                <nav aria-label={`${project.title} Deep-Dive Research Hubs`} className="pt-4 border-t border-[#C5A059]/15">
+                                    <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#323334]/60 mb-3">
+                                        {project.title} Dedicated Research &amp; Buyer Hubs
+                                    </div>
+                                    <div className="flex flex-wrap gap-2 text-xs">
+                                        {[
+                                            { suffix: 'floor-plans-carpet-area', label: 'Floor Plans & Carpet Area' },
+                                            { suffix: 'cost-sheet-payment-plan', label: 'Cost Sheet & Payment Plan' },
+                                            { suffix: 'maharera-possession-status', label: 'MahaRERA & Possession' },
+                                            { suffix: 'amenities-specifications', label: 'Amenities & Specs' },
+                                            { suffix: 'reviews-location-connectivity', label: 'Reviews & Connectivity' },
+                                            { suffix: 'sample-flat-photos-gallery', label: 'Sample Flat Gallery' },
+                                            { suffix: 'brochure-download-highlights', label: 'Brochure & Highlights' },
+                                            { suffix: 'construction-update-2026', label: '2026 Construction Update' },
+                                            { suffix: 'rental-yield-investment-roi', label: 'Rental Yield & ROI' },
+                                            { suffix: 'nri-home-loan-booking-guide', label: 'NRI & Home Loan Guide' },
+                                        ].map((hub) => (
+                                            <Link
+                                                key={hub.suffix}
+                                                href={`/properties/${project.slug}-${hub.suffix}`}
+                                                className="px-3 py-1.5 bg-[#FFFFFF] border border-[#1D4F9C]/20 text-[#1D4F9C] hover:bg-[#1D4F9C] hover:text-[#FFFFFF] rounded-sm transition-colors font-medium"
+                                            >
+                                                {hub.label}
+                                            </Link>
+                                        ))}
+                                        <Link
+                                            href={`/projects/${project.slug}/insider`}
+                                            className="px-3 py-1.5 bg-[#1D4F9C] text-[#FFFFFF] hover:bg-[#323334] rounded-sm transition-colors font-medium"
+                                        >
+                                            Insider Data Audit →
+                                        </Link>
+                                    </div>
+                                </nav>
                             </section>
                         );
                     })()}
