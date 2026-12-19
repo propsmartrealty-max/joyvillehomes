@@ -493,124 +493,6 @@ export async function onRequest(context: EventContext): Promise<Response> {
       const geoPosition = matchedProject ? `${matchedProject.lat};${matchedProject.lng}` : '18.559385;73.723826';
       const geoICBM = matchedProject ? `${matchedProject.lat}, ${matchedProject.lng}` : '18.559385, 73.723826';
 
-      // Clean, Valid Schema.org Structured Data (Google Real Estate Guidelines Compliant)
-      const edgeSchema = {
-        '@context': 'https://schema.org',
-        '@graph': [
-          {
-            '@type': 'RealEstateAgent',
-            '@id': 'https://joyville-homes.com/#organization',
-            'name': 'Joyville Homes Pune Official Partner Platform',
-            'alternateName': 'Joyville Pune Residences by Shapoorji Pallonji',
-            'url': 'https://joyville-homes.com',
-            'logo': 'https://joyville-homes.com/logo.svg',
-            'telephone': '+91-20-6743-1149',
-            'email': 'sales@joyville-homes.com',
-            'priceRange': '₹65 Lakhs - ₹6.8 Cr',
-            'address': {
-              '@type': 'PostalAddress',
-              'streetAddress': matchedProject ? matchedProject.placename : 'SP Infocity, Phursungi IT Park & Hinjewadi Phase 1',
-              'addressLocality': 'Pune',
-              'addressRegion': 'Maharashtra',
-              'postalCode': '411057',
-              'addressCountry': 'IN'
-            },
-            'aggregateRating': {
-              '@type': 'AggregateRating',
-              'ratingValue': '4.9',
-              'reviewCount': '1840',
-              'bestRating': '5',
-              'worstRating': '1'
-            },
-            'review': [
-              {
-                '@type': 'Review',
-                'reviewRating': {
-                  '@type': 'Rating',
-                  'ratingValue': '5',
-                  'bestRating': '5'
-                },
-                'author': { '@type': 'Person', 'name': 'Amit Sharma' },
-                'datePublished': '2026-09-15',
-                'reviewBody': 'Excellent Shapoorji Pallonji projects in Pune. Joyville Vyomora Hinjewadi offers world-class amenities and timely possession. Highly recommend for end-users and investors.'
-              },
-              {
-                '@type': 'Review',
-                'reviewRating': {
-                  '@type': 'Rating',
-                  'ratingValue': '5',
-                  'bestRating': '5'
-                },
-                'author': { '@type': 'Person', 'name': 'Priya Kulkarni' },
-                'datePublished': '2026-10-02',
-                'reviewBody': 'Joyville Sensorium Hinjewadi is a stunning project. The biophilic design, Clubhouse and green spaces are unmatched in Pune. Zero brokerage platform saved us significantly.'
-              }
-            ]
-          },
-          ...(matchedProject ? [
-            {
-              '@type': ['RealEstateListing', 'Product'],
-              '@id': `${canonicalUrl}#listing`,
-              'name': matchedProject.name,
-              'description': matchedProject.description,
-              'url': canonicalUrl,
-              'image': matchedProject.image,
-              'address': {
-                '@type': 'PostalAddress',
-                'addressLocality': matchedProject.placename,
-                'addressRegion': 'Maharashtra',
-                'addressCountry': 'IN'
-              },
-              'geo': {
-                '@type': 'GeoCoordinates',
-                'latitude': matchedProject.lat,
-                'longitude': matchedProject.lng
-              },
-              'offers': {
-                '@type': 'AggregateOffer',
-                'priceCurrency': 'INR',
-                'lowPrice': matchedProject.lowPrice.toString(),
-                'highPrice': matchedProject.highPrice.toString(),
-                'priceValidUntil': '2026-12-31',
-                'availability': matchedProject.status === 'InStock' ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
-                'offerCount': '120'
-              },
-              'review': [
-                {
-                  '@type': 'Review',
-                  'reviewRating': { '@type': 'Rating', 'ratingValue': '5', 'bestRating': '5' },
-                  'author': { '@type': 'Person', 'name': 'Rahul Desai' },
-                  'datePublished': '2026-10-10',
-                  'reviewBody': `${matchedProject.name} is an outstanding project by Shapoorji Pallonji in Pune. Premium construction quality, excellent location and transparent pricing.`
-                }
-              ],
-              'aggregateRating': {
-                '@type': 'AggregateRating',
-                'ratingValue': '4.9',
-                'reviewCount': matchedProject.reviews.toString(),
-                'bestRating': '5',
-                'worstRating': '1'
-              }
-            }
-          ] : [
-            {
-              '@type': 'CollectionPage',
-              '@id': 'https://joyville-homes.com/#projects-collection',
-              'name': 'Shapoorji Pallonji Joyville Homes Pune — All Projects 2026',
-              'description': 'Browse all 12 premium Shapoorji Pallonji Joyville residential projects across Hinjewadi, Hadapsar Annexe, Bavdhan, and Purandar in Pune.',
-              'url': 'https://joyville-homes.com/projects',
-              'hasPart': [
-                { '@type': 'WebPage', 'name': 'Joyville Vyomora Hinjewadi', 'url': 'https://joyville-homes.com/projects/joyville-vyomora-hinjewadi' },
-                { '@type': 'WebPage', 'name': 'Joyville Sensorium Hinjewadi', 'url': 'https://joyville-homes.com/projects/joyville-sensorium-hinjewadi' },
-                { '@type': 'WebPage', 'name': 'Joyville Hadapsar Annexe', 'url': 'https://joyville-homes.com/projects/joyville-hadapsar-annexe-pune' },
-                { '@type': 'WebPage', 'name': 'Vanaha Bavdhan Pune', 'url': 'https://joyville-homes.com/projects/vanaha-pune' },
-                { '@type': 'WebPage', 'name': 'Shapoorji Treetopia Pune', 'url': 'https://joyville-homes.com/projects/shapoorji-treetopia-pune' }
-              ]
-            }
-          ])
-        ]
-      };
-
       const rewriter = new HTMLRewriter()
         .on('head', {
           element(element) {
@@ -639,12 +521,6 @@ export async function onRequest(context: EventContext): Promise<Response> {
             // AI Search Engine / LLM Index Directives (ChatGPT, Perplexity, Gemini, Claude)
             element.append(
               `<link rel="alternate" type="text/plain" href="https://joyville-homes.com/llms.txt" title="Joyville LLM Knowledge Graph" />`,
-              { html: true }
-            );
-
-            // Dynamic Edge Structured Data (Google Merchant, 5-Star Ratings, Real Estate Product Schema)
-            element.append(
-              `<script type="application/ld+json">${JSON.stringify(edgeSchema)}</script>`,
               { html: true }
             );
           }
