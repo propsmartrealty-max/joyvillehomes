@@ -160,7 +160,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
 
     // Phase 38: Programmatic SEO routes — pointing to canonical /properties/[seoSlug]
-    const programmaticRoutes: MetadataRoute.Sitemap = SEO_ROUTES.map((route) => {
+    // Exclude slugs that 301-redirect in public/_redirects so sitemap.xml has zero redirecting URLs
+    const redirectedSlugs = new Set([
+        'residential-projects-near-hinjewadi-phase-1',
+        '2-bhk-flats-in-hinjewadi-pune',
+        'property-near-sp-infocity-phursungi',
+        'joyville-vyomora-hinjewadi',
+        'shapoorji-pallonji-joyville-home-pune',
+        'joyville-vs-competitors',
+        '3-bhk-duplex-apartments-hinjewadi-pune',
+        'joyville-vyomora-hinjewadi-price-configurations',
+    ]);
+    const programmaticRoutes: MetadataRoute.Sitemap = SEO_ROUTES
+        .filter((route) => !redirectedSlugs.has(route.slug) && !route.slug.endsWith('-pune-price-list') && !route.slug.endsWith('-hinjewadi-price-list') && !route.slug.endsWith('-hadapsar-price-list'))
+        .map((route) => {
         const isHighIntent = route.slug.includes('wipro') || route.slug.includes('infosys') || route.slug.includes('tcs') || route.slug.includes('cognizant') || route.slug.includes('duplex') || route.slug.includes('cost-sheet') || route.slug.includes('possession') || route.slug.includes('villas');
         return {
             url: `${baseUrl}/properties/${route.slug}`,
