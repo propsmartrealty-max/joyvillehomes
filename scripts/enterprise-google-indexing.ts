@@ -15,7 +15,6 @@
 import { google } from 'googleapis';
 import * as fs from 'fs';
 import * as path from 'path';
-import * as crypto from 'crypto';
 
 // High-fidelity data registries for 100% route discovery
 import { projects } from '../src/data/projects';
