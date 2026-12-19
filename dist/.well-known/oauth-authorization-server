@@ -2,8 +2,12 @@
   "issuer": "https://joyville-homes.com",
   "authorization_endpoint": "https://joyville-homes.com/api/concierge",
   "token_endpoint": "https://joyville-homes.com/api/concierge",
+  "revocation_endpoint": "https://joyville-homes.com/api/concierge",
   "jwks_uri": "https://joyville-homes.com/.well-known/jwks.json",
   "registration_endpoint": "https://joyville-homes.com/api/concierge",
+  "protected_resources": [
+    "https://joyville-homes.com"
+  ],
   "scopes_supported": [
     "openid",
     "profile",
@@ -28,5 +32,13 @@
   "code_challenge_methods_supported": [
     "S256"
   ],
-  "service_documentation": "https://joyville-homes.com/llms.txt"
+  "service_documentation": "https://joyville-homes.com/llms.txt",
+  "agent_auth": {
+    "skill": "https://joyville-homes.com/auth.md",
+    "identity_endpoint": "https://joyville-homes.com/api/concierge",
+    "registration_methods": [
+      "oauth_client_credentials",
+      "public_read"
+    ]
+  }
 }
