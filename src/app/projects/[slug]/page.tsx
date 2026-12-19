@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getProjectBySlug, projects } from '@/data/projects';
 import { blogs } from '@/data/blogs';
+import geminiPuneSeo from '@/data/gemini-pune-seo.json';
 import { localities } from '@/data/localities';
 import { ENTITIES } from '@/data/entities';
 import { getExpertById } from '@/data/experts';
@@ -132,20 +133,24 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         ? rawDescription.substring(0, rawDescription.lastIndexOf(' ', 155)).replace(/[,;:]$/, '') + '.'
         : rawDescription;
 
+    const geminiProject = geminiPuneSeo.projects.find((gp) => gp.slug === project.slug);
+    const mergedKeywords = Array.from(new Set([
+        project.title,
+        `${project.title} ${project.location}`,
+        `buy flat in ${project.location}`,
+        `${project.title} price list`,
+        `${project.title} floor plan`,
+        `${project.title} RERA`,
+        "Shapoorji Pallonji Real Estate Pune",
+        ...(geminiProject?.topKeywords || []),
+    ]));
+
     return {
         title: {
             absolute: finalTitle
         },
         description: highCtrDescription,
-        keywords: [
-            project.title,
-            `${project.title} ${project.location}`,
-            `buy flat in ${project.location}`,
-            `${project.title} price list`,
-            `${project.title} floor plan`,
-            `${project.title} RERA`,
-            "Shapoorji Pallonji Real Estate Pune"
-        ],
+        keywords: mergedKeywords,
         openGraph: {
             title: finalTitle,
             description: highCtrDescription,
@@ -978,6 +983,36 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                             `MahaRERA Compliance: ${Array.isArray(project.reraNumber) ? project.reraNumber.join(', ') : project.reraNumber}`
                         ]}
                     />
+
+                    {(() => {
+                        const geminiProject = geminiPuneSeo.projects.find((gp) => gp.slug === project.slug);
+                        if (!geminiProject) return null;
+                        return (
+                            <section className="mt-8 bg-[#FFFFFF] border border-[#C5A059]/25 rounded-sm p-6 md:p-8 shadow-sm">
+                                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#1D4F9C]">
+                                        2026 Market &amp; AI Overview Summary
+                                    </span>
+                                    <span className="text-[11px] font-medium text-[#323334]/60">
+                                        {geminiProject.corridor} • MahaRERA: {geminiProject.rera}
+                                    </span>
+                                </div>
+                                <h3 className="text-xl font-serif text-[#323334] mb-3">
+                                    {geminiProject.serpHeadline}
+                                </h3>
+                                <p className="text-sm md:text-base text-[#323334]/85 leading-relaxed mb-4">
+                                    {geminiProject.aiOverviewAnswer}
+                                </p>
+                                <div className="flex flex-wrap gap-2">
+                                    {geminiProject.topKeywords.map((kw) => (
+                                        <span key={kw} className="text-[11px] px-2.5 py-1 bg-[#F7F5F0] text-[#323334]/80 rounded-sm border border-[#C5A059]/15">
+                                            {kw}
+                                        </span>
+                                    ))}
+                                </div>
+                            </section>
+                        );
+                    })()}
 
                     {/* Intent-Based Navigation (Cross-Phase Linking) */}
                     <div className="mt-20 pt-20 border-t border-[#C5A059]/10">

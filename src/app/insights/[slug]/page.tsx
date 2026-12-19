@@ -8,6 +8,8 @@ import { ArrowLeft, Calendar, User, Facebook, Twitter, Linkedin, ArrowRight } fr
 import DiscussedEntities from '@/components/DiscussedEntities';
 import KeyFactsSummary from '@/components/KeyFactsSummary';
 import { projects } from '@/data/projects';
+import geminiPuneSeo from '@/data/gemini-pune-seo.json';
+import marketIntelligence from '@/data/latest-market-intelligence.json';
 import { getExpertByName } from '@/data/experts';
 import { getTopicById } from '@/data/TopicIntelligence';
 import { Target, ArrowUpRight } from 'lucide-react';
@@ -330,6 +332,37 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                         </Link>
                     )}
                 </div>
+
+                {/* Shapoorji Pallonji Pune Ecosystem Intelligence Matrix */}
+                <section className="mt-12 p-8 bg-[#FFFFFF] border border-[#C5A059]/20 rounded-sm shadow-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span className="text-[10px] tracking-[0.2em] uppercase text-[#1D4F9C] font-bold">
+                            Shapoorji Pallonji Pune Ecosystem • 2026 Intelligence
+                        </span>
+                        <span className="text-[11px] text-[#323334]/60">
+                            Sentiment: {marketIntelligence.report.market_sentiment}
+                        </span>
+                    </div>
+                    <h3 className="text-xl font-serif text-[#323334] mb-2">
+                        {marketIntelligence.report.headline}
+                    </h3>
+                    <p className="text-sm text-[#323334]/80 leading-relaxed mb-6">
+                        {geminiPuneSeo.ecosystemSummary}
+                    </p>
+                    <div className="grid md:grid-cols-3 gap-4">
+                        {geminiPuneSeo.projects.slice(0, 6).map((gp) => (
+                            <Link
+                                key={gp.slug}
+                                href={`/projects/${gp.slug}`}
+                                className="block p-4 bg-[#F7F5F0] border border-[#C5A059]/15 hover:border-[#1D4F9C] rounded-sm transition-colors"
+                            >
+                                <div className="text-sm font-serif font-semibold text-[#1D4F9C] mb-1">{gp.title}</div>
+                                <div className="text-xs font-semibold text-[#323334] mb-1">{gp.price}</div>
+                                <div className="text-[11px] text-[#323334]/70">{gp.corridor}</div>
+                            </Link>
+                        ))}
+                    </div>
+                </section>
 
                 {/* Related Articles Section */}
                 <section className="mt-20 pt-12 border-t border-[#C5A059]/10">
