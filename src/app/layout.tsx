@@ -14,6 +14,7 @@ import Script from 'next/script';
 import SovereignExitIntent from "@/components/SovereignExitIntent";
 import { ENTITIES } from '@/data/entities';
 import { experts } from "@/data/experts";
+import { SITE_WIDE_HARDENED_KEYWORDS } from "@/data/KeywordIntelligence";
 import "./globals.css";
 
 const inter = Inter({
@@ -35,8 +36,10 @@ export const metadata: Metadata = {
   },
   description: "★ 4.9/5 Official Portal. Explore 12 Shapoorji Pallonji Joyville projects in Pune (Hinjewadi, Hadapsar, Bavdhan & Purandar). 1 to 5 BHK from ₹65L*. Download 2026 Cost Sheets & Plans.",
   keywords: [
+    ...SITE_WIDE_HARDENED_KEYWORDS,
     "Shapoorji Pallonji Pune",
     "Joyville Homes Pune",
+    "Shapoorji Vyomora",
     "Joyville Vyomora Hinjewadi",
     "Joyville Sensorium Hinjewadi",
     "Joyville Hadapsar Annexe",
@@ -219,6 +222,7 @@ export default function RootLayout({
                 "publisher": { "@id": "https://joyville-homes.com/#organization" },
                 "dateCreated": "2018-01-01",
                 "copyrightYear": 2018,
+                "keywords": SITE_WIDE_HARDENED_KEYWORDS.join(", "),
                 "inLanguage": "en-IN",
                 "potentialAction": {
                   "@type": "SearchAction",

@@ -3,6 +3,7 @@ export const dynamic = 'force-static';
 import HomeClient from '@/components/HomeClient';
 import InfrastructurePulse from '@/components/InfrastructurePulse';
 import ShapoorjiPuneMasterSweep from '@/components/ShapoorjiPuneMasterSweep';
+import { SITE_WIDE_HARDENED_KEYWORDS } from '@/data/KeywordIntelligence';
 import Link from 'next/link';
 import { ArrowRight, Sparkles } from 'lucide-react';
 
@@ -12,8 +13,10 @@ export const metadata: Metadata = {
     },
     description: "★ 4.9/5 Official 2026 Portal: Joyville Vyomora, Sensorium, Hadapsar Annexe, Vanaha Bavdhan & Treetopia. 12 Shapoorji Pune projects, 1-5 BHK from ₹65L*.",
     keywords: [
+        ...SITE_WIDE_HARDENED_KEYWORDS,
         "Shapoorji Pallonji Pune projects",
         "Joyville Homes Pune",
+        "Shapoorji Vyomora",
         "Joyville Vyomora Hinjewadi",
         "Joyville Vyomora price 2026",
         "Joyville Sensorium Hinjewadi",

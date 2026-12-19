@@ -1510,6 +1510,7 @@ export const projects: Project[] = [
         },
         nearbyEntities: ["Amanora Mall", "Magarpatta City", "Hadapsar Skyline", "Pune-Solapur Highway"],
         seoKeywords: [
+            ...KEYWORD_MATRIX.PROJECT_EXPANSIONS.SKYLUXE,
             "Joyville Skyluxe Edition price", "Joyville Skyluxe floor plan", "Joyville Skyluxe brochure", "Joyville Skyluxe possession date", "Joyville Skyluxe amenities", "Joyville Skyluxe reviews", "ultra luxury apartments Hadapsar", "3 BHK luxury flats Hadapsar price", "penthouses in Hadapsar", "Italian marble flats Pune",
             "joyville skyluxe pune", "joyville skyluxe duplex apartments", "joyville skyluxe penthouse", "joyville skyluxe price list", "joyville skyluxe brochure", "joyville skyluxe floor plan", "joyville skyluxe amenities", "shapoorji pallonji pune projects", "shapoorji pallonji joyville pune", "joyville homes pune", "joyville shapoorji pallonji pune", "joyville projects pune", "joyville apartments pune", "joyville residential projects pune", "joyville real estate pune", "joyville township pune", "flats in hadapsar", "apartments in hadapsar", "residential projects hadapsar", "flats near magarpatta city", "apartments near sp infocity", "flats in manjri pune", "apartments manjri hadapsar", "residential projects manjri", "flats near rajiv gandhi infotech park", "property investment hadapsar", "real estate investment hadapsar", "best investment flats pune", "buy flats in hadapsar", "buy joyville apartments pune", "joyville booking pune",
             "Shapoorji Pallonji Skyluxe Edition Hadapsar", "Skyluxe Edition sample flat visit", "luxury 3BHK flats near Magarpatta",
@@ -2200,6 +2201,7 @@ export const projects: Project[] = [
         },
         nearbyEntities: ["Oxford Golf Resort", "Bavdhan Hills", "Chandni Chowk", "Kothrud"],
         seoKeywords: [
+            ...KEYWORD_MATRIX.PROJECT_EXPANSIONS.VANAHA_SPRINGS,
             ...KEYWORD_MATRIX.PROJECT_EXPANSIONS.VANAHA,
             "Vanaha Springs floor plan", "Vanaha Springs price", "Vanaha Springs brochure", "Vanaha Springs possession date", "Vanaha Springs amenities", "Vanaha Springs reviews", "apartments near Chandni Chowk Pune", "flats surrounded by hills Pune", "townships in Bavdhan", "valley view apartments Pune", "Vanaha Springs Bavdhan site visit",
             "Shapoorji Pallonji Vanaha Springs Bavdhan", "Vanaha Springs 3BHK price", "Bavdhan valley view flats",
@@ -2417,6 +2419,7 @@ export const projects: Project[] = [
             lastUpdated: "October 2026"
         },
         seoKeywords: [
+            ...KEYWORD_MATRIX.PROJECT_EXPANSIONS.VANAHA,
             "Vanaha Bavdhan price", "Vanaha township Bavdhan price", "Vanaha floor plan", "Vanaha brochure PDF", "Vanaha possession date", "Vanaha amenities", "Vanaha reviews", "1000 acre township Pune", "flats for sale Bavdhan", "Shapoorji Pallonji Bavdhan",
             "Vanaha Bavdhan 2BHK price list", "Shapoorji Pallonji 1000 acre township Pune", "Joyville Vanaha Bavdhan contact",
             "largest township in Pune west", "self sustaining ecosystem Pune real estate", "Bavdhan real estate investment", "Vanaha township reviews", "Shapoorji Pallonji projects in Pune", "Vanaha 1 BHK price", "Vanaha 2 BHK price", "Vanaha 3 BHK price", "Shapoorji Pallonji builders Pune", "Vanaha site visit booking", "Vanaha master layout plan", "townships near Chandni chowk", "Pune real estate 2026 trends", "buy flats in Bavdhan Pune", "Vanaha contact number", "Vanaha brochure PDF download", "Vanaha possession timeline", "RERA projects in Bavdhan", "best residential township Pune", "Vanaha by Shapoorji Pallonji price",
@@ -3024,6 +3027,7 @@ export const projects: Project[] = [
             { category: 'Construction', positiveScore: 9.6, summary: "Shapoorji Pallonji's 159-year construction heritage delivers unmatched buyer confidence." }
         ],
         seoKeywords: [
+            ...KEYWORD_MATRIX.PROJECT_EXPANSIONS.TREE_CLOUDS,
             "Tree Clouds at SP Kingstown",
             "Tree Clouds Hadapsar Pune",
             "Tree Clouds Shapoorji Pallonji",
@@ -3297,6 +3301,7 @@ export const projects: Project[] = [
             { category: 'Construction', positiveScore: 9.8, summary: "Harmonious biophilic masterplanning integrating mature mango orchards with modern elegance." }
         ],
         seoKeywords: [
+            ...KEYWORD_MATRIX.PROJECT_EXPANSIONS.THE_VASTION,
             "The Vastion at SP Kingstown",
             "The Vastion Hadapsar Pune",
             "The Vastion Shapoorji Pallonji",

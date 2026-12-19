@@ -128,6 +128,12 @@ const PROJECT_SEEDS = {
         "Vanaha Golfland Luxury Apartments", "Shapoorji Golfland", "Vanaha Golfland Bavdhan",
         "Vanaha Golf Course Flats", "Golfland by Shapoorji Pallonji", "Shapoorji Pallonji Golfland Pune"
     ],
+    VANAHA_SPRINGS: [
+        "Vanaha Springs", "Vanaha Springs Pune", "Vanaha Springs Bavdhan",
+        "Shapoorji Vanaha Springs", "Vanaha Springs by Shapoorji Pallonji",
+        "Vanaha Springs 1 BHK", "Vanaha Springs 2 BHK", "Vanaha Springs 3 BHK",
+        "Vanaha Springs Price", "Vanaha Springs Floor Plan", "Vanaha Springs MahaRERA"
+    ],
     SENSORIUM: [
         "Joyville Sensorium", "Joyville Sensorium Pune", "Joyville Sensorium Hinjawadi", 
         "Joyville Sensorium Hinjewadi Phase 1", "Sensorium by Joyville", "Sensorium by Shapoorji Pallonji",
@@ -265,6 +271,7 @@ export const KEYWORD_MATRIX = {
     PROJECT_EXPANSIONS: {
         VANAHA: generateEnterpriseKeywords("VANAHA"),
         VANAHA_GOLFLAND: generateEnterpriseKeywords("VANAHA_GOLFLAND"),
+        VANAHA_SPRINGS: generateEnterpriseKeywords("VANAHA_SPRINGS"),
         SENSORIUM: generateEnterpriseKeywords("SENSORIUM"),
         SKYLUXE: generateEnterpriseKeywords("SKYLUXE"),
         HADAPSAR_ANNEXE: generateEnterpriseKeywords("HADAPSAR_ANNEXE"),
@@ -279,9 +286,13 @@ export const KEYWORD_MATRIX = {
 
     // Global layout keywords for domain authority
     SITE_WIDE_MASTER: [
-        ...LEVEL_1_MASTER.CORE_BRAND.slice(0, 5),
-        ...LEVEL_1_MASTER.JOYVILLE_MASTER.slice(0, 5),
+        ...LEVEL_1_MASTER.CORE_BRAND.slice(0, 8),
+        ...LEVEL_1_MASTER.JOYVILLE_MASTER.slice(0, 8),
         ...LEVEL_1_MASTER.TRUST_AUTHORITY.slice(0, 5),
+        "Shapoorji Vyomora", "Joyville Vyomora Hinjewadi", "Joyville Sensorium Hinjewadi",
+        "Joyville Hadapsar Annexe", "Joyville Celestia Hadapsar", "Joyville Skyluxe Edition",
+        "Wildernest SP Kingstown", "Tree Clouds SP Kingstown", "The Vastion SP Kingstown",
+        "Vanaha Bavdhan", "Vanaha Golfland", "Vanaha Springs", "Shapoorji Treetopia",
         "best real estate investment in Pune 2026", "Pune real estate trends 2027", "luxury gated communities Pune",
         "best places to stay in Pune for NRI", "high rental yield property Pune", "Pune IT corridor real estate"
     ],
