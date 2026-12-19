@@ -45,9 +45,20 @@
   "agent_auth": {
     "skill": "https://joyville-homes.com/auth.md",
     "identity_endpoint": "https://joyville-homes.com/api/concierge",
-    "registration_methods": [
-      "oauth_client_credentials",
-      "public_read"
+    "claim_endpoint": "https://joyville-homes.com/api/concierge",
+    "events_endpoint": "https://joyville-homes.com/api/concierge",
+    "identity_types_supported": [
+      "identity_assertion",
+      "service_auth",
+      "anonymous"
+    ],
+    "identity_assertion": {
+      "assertion_types_supported": [
+        "urn:ietf:params:oauth:token-type:id-jag"
+      ]
+    },
+    "events_supported": [
+      "https://schemas.openid.net/secevent/caep/event-type/session-revoked"
     ]
   }
 }
