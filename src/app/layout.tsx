@@ -440,7 +440,7 @@ export default function RootLayout({
         }} />
         <noscript>
           <div style={{ padding: '40px', maxWidth: '800px', margin: '0 auto', fontFamily: 'sans-serif' }}>
-            <h1>Joyville Homes Pune by Shapoorji Pallonji</h1>
+            <h2>Joyville Homes Pune by Shapoorji Pallonji</h2>
             <p>Official Joyville Pune platform. Explore premium 2 &amp; 3 BHK flats across Hinjewadi, Hadapsar &amp; Bavdhan.</p>
           </div>
         </noscript>

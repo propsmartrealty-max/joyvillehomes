@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     title: {
         absolute: "Joyville Homes Pune™ [Official Partner] 1-5 BHK from ₹65L*",
     },
-    description: "★ 4.9/5 | Shapoorji Pallonji Pune 2026: Joyville Vyomora Hinjewadi from ₹88L*, Sensorium, Hadapsar Annexe, Vanaha Bavdhan, Treetopia. 12 projects, 1-5 BHK. Zero brokerage.",
+    description: "★ 4.9/5 Official 2026 Portal: Joyville Vyomora, Sensorium, Hadapsar Annexe, Vanaha Bavdhan & Treetopia. 12 Shapoorji Pune projects, 1-5 BHK from ₹65L*.",
     keywords: [
         "Shapoorji Pallonji Pune projects",
         "Joyville Homes Pune",
