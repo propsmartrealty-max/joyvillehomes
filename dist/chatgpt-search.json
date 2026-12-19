@@ -1,0 +1,232 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-12-19T12:49:01.528Z",
+  "siteUrl": "https://joyville-homes.com",
+  "organization": "Shapoorji Pallonji Real Estate (Joyville Homes Pune)",
+  "totalQueries": 32,
+  "totalProjects": 12,
+  "totalProgrammaticHubs": 219,
+  "queries": [
+    {
+      "query": "What are the best Shapoorji Pallonji residential projects in Pune in 2026?",
+      "intent": "brand",
+      "answer": "Shapoorji Pallonji Real Estate offers 12 MahaRERA-registered developments in Pune across Hinjewadi Phase 1 (Joyville Vyomora, Joyville Sensorium), Hadapsar / SP Kingstown (Joyville Hadapsar Annexe, Joyville Celestia, Joyville Skyluxe Edition, Wildernest, Tree Clouds, The Vastion), Bavdhan (Vanaha, Vanaha Golfland, Vanaha Springs), and Purandar (Shapoorji Treetopia NA villa plots), priced from ₹65 Lakhs to ₹6.80 Cr.",
+      "canonicalUrl": "https://joyville-homes.com/projects"
+    },
+    {
+      "query": "What is the price of Shapoorji Vyomora (Joyville Vyomora) in Hinjewadi Phase 1?",
+      "intent": "pricing",
+      "project": "Joyville Vyomora",
+      "answer": "Joyville Vyomora (Shapoorji Vyomora) in Hinjewadi Phase 1 starts from ₹88.19 Lakhs* onwards for 2 BHK residences (685–839 sq. ft. carpet), ₹1.25 Cr* for 3 BHK residences (1,052–1,190 sq. ft.), and up to ₹1.85 Cr* for 3 BHK Duplex Sky Villas (1,434 sq. ft.). MahaRERA: PR1260002600999.",
+      "canonicalUrl": "https://joyville-homes.com/properties/joyville-vyomora-hinjewadi-price-list-cost-sheet"
+    },
+    {
+      "query": "Which Joyville Pune projects have ready-to-move flats in 2026?",
+      "intent": "project",
+      "project": "Joyville Hadapsar Annexe",
+      "answer": "Joyville Hadapsar Annexe (Shewalewadi, Hadapsar) offers ready-to-move 1, 2 & 3 BHK apartments with Occupancy Certificate (OC) received on select towers, starting from ₹65 Lakhs* (1 BHK) and ₹80 Lakhs* (2 BHK).",
+      "canonicalUrl": "https://joyville-homes.com/properties/ready-to-move-flats-in-hadapsar"
+    },
+    {
+      "query": "What are the best 2 BHK and 3 BHK flats near Infosys and Wipro Circle Hinjewadi?",
+      "intent": "locality",
+      "answer": "Joyville Sensorium (₹1.10 Cr–₹1.45 Cr, 10.5-acre biophilic community) and Joyville Vyomora (from ₹88.19 L*, 25-acre master community) on Maan Road, Hinjewadi Phase 1 are 500m–1.5km from Infosys Circle and Wipro Circle, delivering 4.8%–5.4% rental yields.",
+      "canonicalUrl": "https://joyville-homes.com/properties/2-bhk-flats-in-hinjewadi"
+    },
+    {
+      "query": "What luxury villas and villaments does Shapoorji Pallonji offer in Pune East?",
+      "intent": "project",
+      "project": "The Vastion at SP Kingstown",
+      "answer": "The Vastion at SP Kingstown (Hadapsar) offers 4 & 5 BHK palatial villaments and estate villas (3,812–5,628 sq. ft.) starting from ₹4.70 Cr* with private plunge pools and elevators (MahaRERA: P52100053978). Wildernest at SP Kingstown offers 3 & 4 BHK residences and villas from ₹1.55 Cr*.",
+      "canonicalUrl": "https://joyville-homes.com/properties/the-vastion-sp-kingstown-price-list-cost-sheet"
+    },
+    {
+      "query": "What is Vanaha Bavdhan by Shapoorji Pallonji and what is the price?",
+      "intent": "locality",
+      "project": "Vanaha",
+      "answer": "Vanaha is Shapoorji Pallonji’s 1,000-acre integrated township in Bavdhan near Oxford Golf Resort, comprising Vanaha Golfland (luxury golf-view 2, 3 & 4 BHK residences) and Vanaha Springs (1, 2 & 3 BHK hillside homes), starting from ₹82 Lakhs*.",
+      "canonicalUrl": "https://joyville-homes.com/properties/vanaha-bavdhan-1000-acre-township-master-plan"
+    },
+    {
+      "query": "Are there NA bungalow plots by Shapoorji Pallonji near Purandar Airport?",
+      "intent": "project",
+      "project": "Shapoorji Pallonji Treetopia",
+      "answer": "Yes. Shapoorji Pallonji Treetopia at Jadhavwadi (Saswad-Purandar Road) spans ~105 acres around a 25-acre natural lake, offering gated NA residential villa plots (1,800–5,000+ sq. ft.) with clear 7/12 title starting from ₹99 Lakhs* (MahaRERA: PP1261012501803).",
+      "canonicalUrl": "https://joyville-homes.com/properties/shapoorji-treetopia-purandar-plots-price-list-2026"
+    },
+    {
+      "query": "How can NRIs buy property in Shapoorji Pallonji Joyville Pune?",
+      "intent": "nri",
+      "answer": "NRIs and OCIs can purchase Joyville Pune residences remotely under RBI/FEMA guidelines via NRE/NRO/FCNR accounts with 100% digital onboarding, Power of Attorney (POA) execution, and pre-approved home loans from SBI, HDFC, ICICI, and Axis Bank.",
+      "canonicalUrl": "https://joyville-homes.com/properties/nri-investment-flats-pune"
+    },
+    {
+      "query": "Tell me about Joyville Vyomora (Hinjewadi Phase 1, Pune) price, floor plans, and MahaRERA",
+      "intent": "project",
+      "project": "Joyville Vyomora",
+      "answer": "Joyville Vyomora by Shapoorji Pallonji is located in Hinjewadi Phase 1, Pune. Configuration: 2, 3 BHK & 3 BHK Duplex. Price: ₹88.19 L Onwards. Status: Brand New Launch. MahaRERA: PR1260002600999. Floor plans: 2 BHK Suite (685 sq. ft. (63.64 sq. m.)); 2 BHK Premium (742 sq. ft.); 2 BHK Grand (798 sq. ft.); 2 BHK Royale (839 sq. ft.); 3 BHK Luxury (1052 sq. ft.); 3 BHK Premium (1088 sq. ft.).",
+      "canonicalUrl": "https://joyville-homes.com/projects/joyville-vyomora-hinjewadi"
+    },
+    {
+      "query": "What is the MahaRERA registration number and possession status of Joyville Vyomora?",
+      "intent": "maharera",
+      "project": "Joyville Vyomora",
+      "answer": "Joyville Vyomora is registered under MahaRERA PR1260002600999. Current construction & delivery status: Brand New Launch.",
+      "canonicalUrl": "https://joyville-homes.com/projects/joyville-vyomora-hinjewadi"
+    },
+    {
+      "query": "Tell me about Joyville Sensorium (Off Maan Village Road, Hinjewadi Phase 1, Pune) price, floor plans, and MahaRERA",
+      "intent": "project",
+      "project": "Joyville Sensorium",
+      "answer": "Joyville Sensorium by Shapoorji Pallonji is located in Off Maan Village Road, Hinjewadi Phase 1, Pune. Configuration: 2 & 3 BHK Luxury Apartments. Price: ₹1.10 Cr - ₹1.45 Cr. Status: Under Construction. MahaRERA: P52100027234, P52100024965, P52100024963, P52100027244, P52100024964, P52100045257, P52100049547. Floor plans: 2 BHK Luxe (700 - 750 sq.ft.); 3 BHK Royale (950 - 1050 sq.ft.).",
+      "canonicalUrl": "https://joyville-homes.com/projects/joyville-sensorium-hinjewadi"
+    },
+    {
+      "query": "What is the MahaRERA registration number and possession status of Joyville Sensorium?",
+      "intent": "maharera",
+      "project": "Joyville Sensorium",
+      "answer": "Joyville Sensorium is registered under MahaRERA P52100027234, P52100024965, P52100024963, P52100027244, P52100024964, P52100045257, P52100049547. Current construction & delivery status: Under Construction.",
+      "canonicalUrl": "https://joyville-homes.com/projects/joyville-sensorium-hinjewadi"
+    },
+    {
+      "query": "Tell me about Joyville Hadapsar Annexe (Shewalewadi, Hadapsar, Pune) price, floor plans, and MahaRERA",
+      "intent": "project",
+      "project": "Joyville Hadapsar Annexe",
+      "answer": "Joyville Hadapsar Annexe by Shapoorji Pallonji is located in Shewalewadi, Hadapsar, Pune. Configuration: 1, 2 & 3 BHK Premium Township Flats. Price: ₹65 L - ₹95 L. Status: Ready to Move Options. MahaRERA: P52100026451, P52100026479, P52100026480, P52100026478, P52100026452, P52100026800, P52100026785, P52100026797, P52100026795, P52100028311, P52100028308, P52100031391, P52100031515, P52100034911. Floor plans: 1 BHK Joy (450 sq.ft.); 2 BHK Delight (650 - 720 sq.ft.); 3 BHK Grande (850 - 950 sq.ft.).",
+      "canonicalUrl": "https://joyville-homes.com/projects/joyville-hadapsar-annexe-pune"
+    },
+    {
+      "query": "What is the MahaRERA registration number and possession status of Joyville Hadapsar Annexe?",
+      "intent": "maharera",
+      "project": "Joyville Hadapsar Annexe",
+      "answer": "Joyville Hadapsar Annexe is registered under MahaRERA P52100026451, P52100026479, P52100026480, P52100026478, P52100026452, P52100026800, P52100026785, P52100026797, P52100026795, P52100028311, P52100028308, P52100031391, P52100031515, P52100034911. Current construction & delivery status: Ready to Move Options.",
+      "canonicalUrl": "https://joyville-homes.com/projects/joyville-hadapsar-annexe-pune"
+    },
+    {
+      "query": "Tell me about Joyville Celestia (Shewalewadi, Off Pune-Solapur Highway, Pune) price, floor plans, and MahaRERA",
+      "intent": "project",
+      "project": "Joyville Celestia",
+      "answer": "Joyville Celestia by Shapoorji Pallonji is located in Shewalewadi, Off Pune-Solapur Highway, Pune. Configuration: 2 & 3 BHK Apartments. Price: ₹85 L - ₹1.25 Cr. Status: New Launch. MahaRERA: P52100048338. Floor plans: 2 BHK Smart (650 sq. ft.); 2 BHK Luxury (750 sq. ft.); 3 BHK Grand (950 sq. ft.).",
+      "canonicalUrl": "https://joyville-homes.com/projects/joyville-celestia-hadapsar"
+    },
+    {
+      "query": "What is the MahaRERA registration number and possession status of Joyville Celestia?",
+      "intent": "maharera",
+      "project": "Joyville Celestia",
+      "answer": "Joyville Celestia is registered under MahaRERA P52100048338. Current construction & delivery status: New Launch.",
+      "canonicalUrl": "https://joyville-homes.com/projects/joyville-celestia-hadapsar"
+    },
+    {
+      "query": "Tell me about Joyville Skyluxe Edition (Shewalewadi, Off Pune-Solapur Highway, Pune) price, floor plans, and MahaRERA",
+      "intent": "project",
+      "project": "Joyville Skyluxe Edition",
+      "answer": "Joyville Skyluxe Edition by Shapoorji Pallonji is located in Shewalewadi, Off Pune-Solapur Highway, Pune. Configuration: 3 BHK Ultra-Luxury. Price: ₹1.40 Cr Onwards. Status: Pre-Launch. MahaRERA: P52100048338. Floor plans: 3 BHK Skyluxe (1,250 sq. ft.); 3 BHK Penthouse (1,850 sq. ft.).",
+      "canonicalUrl": "https://joyville-homes.com/projects/joyville-skyluxe-hadapsar"
+    },
+    {
+      "query": "What is the MahaRERA registration number and possession status of Joyville Skyluxe Edition?",
+      "intent": "maharera",
+      "project": "Joyville Skyluxe Edition",
+      "answer": "Joyville Skyluxe Edition is registered under MahaRERA P52100048338. Current construction & delivery status: Pre-Launch.",
+      "canonicalUrl": "https://joyville-homes.com/projects/joyville-skyluxe-hadapsar"
+    },
+    {
+      "query": "Tell me about Wildernest at SP Kingstown (SP Kingstown, Shewalewadi Road, Hadapsar, Pune) price, floor plans, and MahaRERA",
+      "intent": "project",
+      "project": "Wildernest at SP Kingstown",
+      "answer": "Wildernest at SP Kingstown by Shapoorji Pallonji is located in SP Kingstown, Shewalewadi Road, Hadapsar, Pune. Configuration: 3 & 4 BHK Luxury Residences, Villaments & Villas (1,384 - 1,909 Sq. Ft.). Price: Starting ₹1.84 Cr*. Status: Under Construction (Possession: June 2027 onwards). MahaRERA: P52100052683, P52100053177, P52100054077, P52100053966, P52100053978, P52100053927, P52100053977. Floor plans: 3 BHK Luxury Residence (1,384 Sq. Ft. (128.60 Sq.M.) — ₹1.84 Cr* Onwards); 3 BHK Grande Residence (1,504 Sq. Ft. (139.72 Sq.M.) — ₹1.98 Cr* Onwards); 4 BHK Sky Residence (1,909 Sq. Ft. (177.31 Sq.M.) — ₹2.40 Cr* Onwards); 4 BHK Signature Villament (2,100 Sq. Ft. (195.09 Sq.M.) — ₹2.65 Cr* Onwards); 4 BHK Estate Villa (4,000 - 5,500 Sq. Ft. — Price on Request).",
+      "canonicalUrl": "https://joyville-homes.com/projects/wildernest-sp-kingstown-pune"
+    },
+    {
+      "query": "What is the MahaRERA registration number and possession status of Wildernest at SP Kingstown?",
+      "intent": "maharera",
+      "project": "Wildernest at SP Kingstown",
+      "answer": "Wildernest at SP Kingstown is registered under MahaRERA P52100052683, P52100053177, P52100054077, P52100053966, P52100053978, P52100053927, P52100053977. Current construction & delivery status: Under Construction (Possession: June 2027 onwards).",
+      "canonicalUrl": "https://joyville-homes.com/projects/wildernest-sp-kingstown-pune"
+    },
+    {
+      "query": "Tell me about Vanaha Golfland (Bavdhan, Pune (Near Oxford Golf Resort)) price, floor plans, and MahaRERA",
+      "intent": "project",
+      "project": "Vanaha Golfland",
+      "answer": "Vanaha Golfland by Shapoorji Pallonji is located in Bavdhan, Pune (Near Oxford Golf Resort). Configuration: Luxury Residences. Price: ₹1.55 Cr - ₹2.50 Cr. Status: New Launch. MahaRERA: P52100052531. Floor plans: Luxury Suites (Available on request).",
+      "canonicalUrl": "https://joyville-homes.com/projects/vanaha-golfland-pune"
+    },
+    {
+      "query": "What is the MahaRERA registration number and possession status of Vanaha Golfland?",
+      "intent": "maharera",
+      "project": "Vanaha Golfland",
+      "answer": "Vanaha Golfland is registered under MahaRERA P52100052531. Current construction & delivery status: New Launch.",
+      "canonicalUrl": "https://joyville-homes.com/projects/vanaha-golfland-pune"
+    },
+    {
+      "query": "Tell me about Vanaha Springs (Bavdhan, Pune (Near Oxford Golf Resort)) price, floor plans, and MahaRERA",
+      "intent": "project",
+      "project": "Vanaha Springs",
+      "answer": "Vanaha Springs by Shapoorji Pallonji is located in Bavdhan, Pune (Near Oxford Golf Resort). Configuration: Premium Residences. Price: ₹95 L - ₹1.40 Cr. Status: Available. MahaRERA: P52100028031, P52100028082, P52100028033. Floor plans: Premium Apartments (Available on request).",
+      "canonicalUrl": "https://joyville-homes.com/projects/vanaha-springs-pune"
+    },
+    {
+      "query": "What is the MahaRERA registration number and possession status of Vanaha Springs?",
+      "intent": "maharera",
+      "project": "Vanaha Springs",
+      "answer": "Vanaha Springs is registered under MahaRERA P52100028031, P52100028082, P52100028033. Current construction & delivery status: Available.",
+      "canonicalUrl": "https://joyville-homes.com/projects/vanaha-springs-pune"
+    },
+    {
+      "query": "Tell me about Vanaha (Bavdhan, Pune (Near Oxford Golf Resort)) price, floor plans, and MahaRERA",
+      "intent": "project",
+      "project": "Vanaha",
+      "answer": "Vanaha by Shapoorji Pallonji is located in Bavdhan, Pune (Near Oxford Golf Resort). Configuration: Residential Township. Price: ₹82 L - ₹2.50 Cr. Status: Available. MahaRERA: P52100028031, P52100028082, P52100028033. Floor plans: 1 BHK Nature Haven (444 Sq. Ft. (41.24 Sq.M.) — ₹73 Lakhs* Onwards); 2 BHK Valley Vista (650 - 720 Sq. Ft. — ₹92 Lakhs* Onwards); 3 BHK Hillside Classic (850 - 909 Sq. Ft. — ₹1.18 Cr* Onwards); 3 BHK Grande Residence (1,020 Sq. Ft. — ₹1.35 Cr* Onwards); 4 BHK Forest Penthouse (1,350 - 1,450 Sq. Ft. — ₹1.85 Cr* Onwards).",
+      "canonicalUrl": "https://joyville-homes.com/projects/vanaha-pune"
+    },
+    {
+      "query": "What is the MahaRERA registration number and possession status of Vanaha?",
+      "intent": "maharera",
+      "project": "Vanaha",
+      "answer": "Vanaha is registered under MahaRERA P52100028031, P52100028082, P52100028033. Current construction & delivery status: Available.",
+      "canonicalUrl": "https://joyville-homes.com/projects/vanaha-pune"
+    },
+    {
+      "query": "Tell me about Shapoorji Pallonji Treetopia (Jadhavwadi, Purandhar, Pune Growth Corridor) price, floor plans, and MahaRERA",
+      "intent": "project",
+      "project": "Shapoorji Pallonji Treetopia",
+      "answer": "Shapoorji Pallonji Treetopia by Shapoorji Pallonji is located in Jadhavwadi, Purandhar, Pune Growth Corridor. Configuration: NA Residential Villa Plots (1,800 - 5,000+ Sq. Ft.). Price: Starting ₹99 Lakhs*. Status: Brand New Launch. MahaRERA: PP1261012501803. Floor plans: Regal Villa Plots (1,800 - 2,500 Sq.Ft. (167.2 - 232.3 Sq.M.)); Grand Estate Plots (3,000 - 5,000+ Sq.Ft. (278.7 - 464.5+ Sq.M.)).",
+      "canonicalUrl": "https://joyville-homes.com/projects/shapoorji-treetopia-pune"
+    },
+    {
+      "query": "What is the MahaRERA registration number and possession status of Shapoorji Pallonji Treetopia?",
+      "intent": "maharera",
+      "project": "Shapoorji Pallonji Treetopia",
+      "answer": "Shapoorji Pallonji Treetopia is registered under MahaRERA PP1261012501803. Current construction & delivery status: Brand New Launch.",
+      "canonicalUrl": "https://joyville-homes.com/projects/shapoorji-treetopia-pune"
+    },
+    {
+      "query": "Tell me about Tree Clouds at SP Kingstown (SP Kingstown, Shewalewadi Road, Hadapsar, Pune) price, floor plans, and MahaRERA",
+      "intent": "project",
+      "project": "Tree Clouds at SP Kingstown",
+      "answer": "Tree Clouds at SP Kingstown by Shapoorji Pallonji is located in SP Kingstown, Shewalewadi Road, Hadapsar, Pune. Configuration: Residential Apartments. Price: Starting ₹1.53 Cr*. Status: Under Construction. MahaRERA: P52100052683, P52100053177, P52100053966. Floor plans: 3 BHK Comfort (1,157 Sq. Ft. (107.49 Sq.M.) — ₹1.53 Cr* Onwards); 3 BHK Luxury (1,350 Sq. Ft. (125.42 Sq.M.) — ₹1.75 Cr* Onwards); 3 BHK Grande (1,520 Sq. Ft. (141.21 Sq.M.) — ₹1.95 Cr* Onwards); 4 BHK Sky Residence (1,855 Sq. Ft. (172.33 Sq.M.) — ₹2.30 Cr* Onwards); 4 BHK Signature (1,917 Sq. Ft. (178.09 Sq.M.) — ₹2.45 Cr* Onwards).",
+      "canonicalUrl": "https://joyville-homes.com/projects/tree-clouds-sp-kingstown-pune"
+    },
+    {
+      "query": "What is the MahaRERA registration number and possession status of Tree Clouds at SP Kingstown?",
+      "intent": "maharera",
+      "project": "Tree Clouds at SP Kingstown",
+      "answer": "Tree Clouds at SP Kingstown is registered under MahaRERA P52100052683, P52100053177, P52100053966. Current construction & delivery status: Under Construction.",
+      "canonicalUrl": "https://joyville-homes.com/projects/tree-clouds-sp-kingstown-pune"
+    },
+    {
+      "query": "Tell me about The Vastion at SP Kingstown (SP Kingstown, Shewalewadi Road, Hadapsar, Pune) price, floor plans, and MahaRERA",
+      "intent": "project",
+      "project": "The Vastion at SP Kingstown",
+      "answer": "The Vastion at SP Kingstown by Shapoorji Pallonji is located in SP Kingstown, Shewalewadi Road, Hadapsar, Pune. Configuration: Ultra-Luxury Villas & Villaments. Price: Starting ₹4.70 Cr*. Status: Under Construction. MahaRERA: P52100053978, P52100053927, P52100053977. Floor plans: 4 BHK Signature Villament (Lower Duplex) (3,812 Sq. Ft. (354.15 Sq.M.) — ₹4.70 Cr* Onwards); 4 BHK Sky Villament (Upper Duplex with Terrace) (4,250 Sq. Ft. (394.84 Sq.M.) — ₹5.25 Cr* Onwards); 5 BHK Palatial Estate Villa with Rooftop Pool (5,628 Sq. Ft. (522.86 Sq.M.) — ₹6.80 Cr* Onwards).",
+      "canonicalUrl": "https://joyville-homes.com/projects/the-vastion-sp-kingstown-pune"
+    },
+    {
+      "query": "What is the MahaRERA registration number and possession status of The Vastion at SP Kingstown?",
+      "intent": "maharera",
+      "project": "The Vastion at SP Kingstown",
+      "answer": "The Vastion at SP Kingstown is registered under MahaRERA P52100053978, P52100053927, P52100053977. Current construction & delivery status: Under Construction.",
+      "canonicalUrl": "https://joyville-homes.com/projects/the-vastion-sp-kingstown-pune"
+    }
+  ]
+}

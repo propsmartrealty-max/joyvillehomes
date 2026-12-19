@@ -1,0 +1,57 @@
+name: AI Models & ChatGPT Search Optimizer
+
+on:
+  schedule:
+    # Runs every Sunday at 02:00 UTC to refresh AI knowledge graphs for ChatGPT Search, Gemini, Perplexity & Claude
+    - cron: '0 2 * * 0'
+  workflow_dispatch:
+
+concurrency:
+  group: ai-search-optimizer
+  cancel-in-progress: false
+
+jobs:
+  optimize-ai-search:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Generate ChatGPT Search & Multi-LLM Knowledge Graphs
+        run: npm run seo:chatgpt
+
+      - name: Validate Generated AI Manifests
+        run: |
+          node -e "
+          const fs = require('fs');
+          const data = JSON.parse(fs.readFileSync('public/chatgpt-search.json', 'utf8'));
+          if (!data.queries || data.queries.length < 20) process.exit(1);
+          const llms = fs.readFileSync('public/llms-full.txt', 'utf8');
+          if (!llms.includes('Joyville Vyomora')) process.exit(1);
+          console.log('Validated', data.queries.length, 'AI queries and llms-full.txt');
+          "
+
+      - name: Commit Updated AI Search Artifacts
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+          if git diff --exit-code --quiet public/chatgpt-search.json public/llms-full.txt; then
+            echo "AI search artifacts are up to date."
+          else
+            git add public/chatgpt-search.json public/llms-full.txt
+            git commit -m "chore(ai-seo): refresh ChatGPT Search and multi-LLM knowledge graphs [skip ci]"
+            git push
+          fi
