@@ -217,6 +217,8 @@ export default function RootLayout({
                   "Joyville Pune"
                 ],
                 "publisher": { "@id": "https://joyville-homes.com/#organization" },
+                "dateCreated": "2018-01-01",
+                "copyrightYear": 2018,
                 "inLanguage": "en-IN",
                 "potentialAction": {
                   "@type": "SearchAction",

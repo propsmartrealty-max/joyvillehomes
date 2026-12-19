@@ -139,7 +139,7 @@ export default function DeepLinkDirectory() {
 
                 <div className="mt-20 pt-10 border-t border-[#C5A059]/10 text-center">
                     <p className="text-[10px] tracking-[0.2em] uppercase text-[#323334]/30 font-medium">
-                        © 2026 Shapoorji Pallonji Real Estate | Technical SEO Sovereign Node | Verified Joyville Pune Cluster
+                        © 2018–2026 Shapoorji Pallonji Real Estate | Technical SEO Sovereign Node | Verified Joyville Pune Cluster
                     </p>
                 </div>
             </div>

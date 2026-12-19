@@ -164,7 +164,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         const isHighIntent = route.slug.includes('wipro') || route.slug.includes('infosys') || route.slug.includes('tcs') || route.slug.includes('cognizant') || route.slug.includes('duplex') || route.slug.includes('cost-sheet') || route.slug.includes('possession') || route.slug.includes('villas');
         return {
             url: `${baseUrl}/properties/${route.slug}`,
-            lastModified: today,
+            lastModified: generalLastMod,
             changeFrequency: 'weekly',
             priority: isHighIntent ? 0.92 : 0.85, // High priority for transactional programmatic routes
         };
@@ -179,7 +179,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         'bavdhan-highway'
     ].map((slug) => ({
         url: `${baseUrl}/flats-near-${slug}`,
-        lastModified: today,
+        lastModified: generalLastMod,
         changeFrequency: 'weekly',
         priority: 0.8,
     }));
@@ -198,28 +198,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     const localityRoutes: MetadataRoute.Sitemap = localities.map((loc) => ({
         url: `${baseUrl}/locality/${loc.slug}`,
-        lastModified: today,
+        lastModified: generalLastMod,
         changeFrequency: 'weekly', 
         priority: 0.8,
     }));
 
     const authorRoutes: MetadataRoute.Sitemap = experts.map(expert => ({
         url: `${baseUrl}/insights/author/${expert.id}`,
-        lastModified: today,
+        lastModified: generalLastMod,
         changeFrequency: 'monthly',
         priority: 0.6,
     }));
 
     const topicRoutes: MetadataRoute.Sitemap = TOPIC_HUBS.map(topic => ({
         url: `${baseUrl}/insights/topic/${topic.id}`,
-        lastModified: today,
+        lastModified: generalLastMod,
         changeFrequency: 'weekly',
         priority: 0.8,
     }));
 
     const regionalNRIRoutes: MetadataRoute.Sitemap = NRI_REGIONS.map(region => ({
         url: `${baseUrl}/insights/nri/region/${region.id}`,
-        lastModified: today,
+        lastModified: generalLastMod,
         changeFrequency: 'monthly',
         priority: 0.7,
     }));
@@ -227,7 +227,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const unitRoutes: MetadataRoute.Sitemap = projects.flatMap(project => 
         project.floorPlans.map(plan => ({
             url: `${baseUrl}/properties/unit/${generateUnitSlug(project.title, plan.type, project.location)}`,
-            lastModified: today,
+            lastModified: generalLastMod,
             changeFrequency: 'weekly',
             priority: 0.82, // High intent deep links
         }))
