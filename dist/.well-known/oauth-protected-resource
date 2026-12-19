@@ -1,0 +1,18 @@
+{
+  "resource": "https://joyville-homes.com",
+  "authorization_servers": [
+    "https://joyville-homes.com"
+  ],
+  "scopes_supported": [
+    "openid",
+    "profile",
+    "email",
+    "read:projects",
+    "write:inquiries"
+  ],
+  "bearer_methods_supported": [
+    "header"
+  ],
+  "resource_name": "Joyville Homes Pune Official Portal",
+  "resource_documentation": "https://joyville-homes.com/llms.txt"
+}

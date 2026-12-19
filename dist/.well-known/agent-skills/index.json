@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "joyville-pune-search",
+      "type": "skill-md",
+      "description": "Search Shapoorji Pallonji & Joyville Homes Pune projects by micro-market, BHK configuration, 2026 pricing, and MahaRERA registration.",
+      "url": "/.well-known/agent-skills/joyville-pune-search/SKILL.md",
+      "digest": "sha256:389d9a562ce680e8a5524915cbd46b45a84d0b9feb84c3078a231ef71ca35c21"
+    }
+  ]
+}
