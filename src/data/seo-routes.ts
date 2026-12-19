@@ -1,4 +1,5 @@
 import { KEYWORD_MATRIX } from './KeywordIntelligence';
+import { PROJECT_SEO_EXPANSION_ROUTES } from './project-seo-expansion';
 
 export const SEO_ROUTES = [
     // Existing high-volume locational pages
@@ -1826,5 +1827,6 @@ export const SEO_ROUTES = [
         h1: "Shapoorji Treetopia Location Map & Connectivity Guide",
         keywords: ["Shapoorji Treetopia location","Treetopia address Jadhavwadi","Treetopia connectivity Saswad Road","Treetopia distance from Hadapsar","Purandar plots location"],
         filters: {"projectMatch":"treetopia","locationMatch":"Jadhavwadi|Purandar","typeMatch":""}
-    }
+    },
+    ...PROJECT_SEO_EXPANSION_ROUTES
 ];

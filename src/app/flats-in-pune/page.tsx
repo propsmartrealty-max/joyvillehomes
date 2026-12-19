@@ -3,6 +3,8 @@ export const dynamic = 'force-static';
 import Link from 'next/link';
 import { MapPin, Home, TrendingUp, CheckCircle2, ArrowRight, Building2, Shield } from 'lucide-react';
 import { projects } from '@/data/projects';
+import geminiPuneSeo from '@/data/gemini-pune-seo.json';
+import marketIntelligence from '@/data/latest-market-intelligence.json';
 
 const siteUrl = 'https://joyville-homes.com';
 
@@ -119,9 +121,18 @@ export default function FlatsInPunePage() {
     };
 
     return (
-        <div className="min-h-[100dvh] bg-[#EEF2F6] pt-32 pb-24 text-[#323334]">
+        <main className="min-h-[100dvh] bg-[#EEF2F6] pt-32 pb-24 text-[#323334]">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": (geminiPuneSeo.faqs || []).slice(0, 6).map((f) => ({
+                    "@type": "Question",
+                    "name": f.question,
+                    "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+                }))
+            }) }} />
 
             {/* Hero */}
             <header className="max-w-6xl mx-auto px-6 mb-16">
@@ -136,7 +147,7 @@ export default function FlatsInPunePage() {
                 </p>
 
                 <div className="flex items-center gap-6 mt-8 text-sm text-[#1D4F9C] font-light">
-                    <span className="flex items-center gap-2"><Building2 size={16} /> 9 Projects</span>
+                    <span className="flex items-center gap-2"><Building2 size={16} /> {projects.length} Projects</span>
                     <span className="flex items-center gap-2"><MapPin size={16} /> 7 Localities</span>
                     <span className="flex items-center gap-2"><Home size={16} /> 40+ Searches</span>
                 </div>
@@ -232,6 +243,33 @@ export default function FlatsInPunePage() {
                     </Link>
                 </div>
             </div>
-        </div>
+
+            <aside aria-label="2026 Shapoorji Pallonji Pune Market Intelligence" className="max-w-6xl mx-auto px-6 mt-16">
+                <div className="bg-white border border-[#C5A059]/25 p-8 rounded-sm shadow-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#1D4F9C]">
+                            2026 Gemini Pune Ecosystem Intelligence
+                        </span>
+                        <time dateTime={marketIntelligence.meta.generated_at} className="text-xs text-[#323334]/60">
+                            Updated {marketIntelligence.meta.generated_at.slice(0, 10)}
+                        </time>
+                    </div>
+                    <p className="text-sm text-[#323334]/80 leading-relaxed mb-6">
+                        {geminiPuneSeo.ecosystemSummary}
+                    </p>
+                    <div className="grid md:grid-cols-3 gap-4">
+                        {geminiPuneSeo.projects.slice(0, 6).map((gp) => (
+                            <article key={gp.slug} className="p-4 bg-[#F7F5F0] border border-[#C5A059]/15 rounded-sm">
+                                <h3 className="text-sm font-serif font-semibold text-[#1D4F9C] mb-1">
+                                    <Link href={`/projects/${gp.slug}`} className="hover:underline">{gp.title}</Link>
+                                </h3>
+                                <p className="text-xs font-semibold text-[#323334] mb-1">{gp.price} • {gp.rera}</p>
+                                <p className="text-xs text-[#323334]/75 line-clamp-2">{gp.aiOverviewAnswer}</p>
+                            </article>
+                        ))}
+                    </div>
+                </div>
+            </aside>
+        </main>
     );
 }

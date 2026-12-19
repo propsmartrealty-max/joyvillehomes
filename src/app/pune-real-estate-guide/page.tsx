@@ -6,6 +6,8 @@ import { BookOpen, Map, ShieldCheck, TrendingUp, Info } from 'lucide-react';
 import BrochureButton from '@/components/BrochureButton';
 import ROICalculator from '@/components/ROICalculator';
 import { BarChart3, Users } from 'lucide-react';
+import geminiPuneSeo from '@/data/gemini-pune-seo.json';
+import marketIntelligence from '@/data/latest-market-intelligence.json';
 
 export const metadata: Metadata = {
     title: {
@@ -201,8 +203,8 @@ export default async function HomebuyersGuide({
                 </section>
 
                 {/* FAQ Section for SEO Rich Results */}
-                <section className="max-w-4xl mx-auto mb-32">
-                    <h2 className="text-3xl font-serif mb-12 text-center text-accent italic">Frequently Asked Questions</h2>
+                <section aria-labelledby="pune-guide-faqs" className="max-w-4xl mx-auto mb-20">
+                    <h2 id="pune-guide-faqs" className="text-3xl font-serif mb-12 text-center text-accent italic">Frequently Asked Questions</h2>
                     <div className="space-y-8">
                         {[
                             {
@@ -227,6 +229,24 @@ export default async function HomebuyersGuide({
                         ))}
                     </div>
                 </section>
+
+                <aside aria-label="2026 Shapoorji Pallonji Pune Market Intelligence" className="max-w-4xl mx-auto mb-20 p-8 border border-border bg-secondary/40">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span className="text-xs font-bold uppercase tracking-widest text-accent">
+                            2026 Pune Market Intelligence
+                        </span>
+                        <time dateTime={marketIntelligence.meta.generated_at} className="text-xs text-muted-foreground">
+                            {marketIntelligence.meta.generated_at.slice(0, 10)}
+                        </time>
+                    </div>
+                    <h3 className="text-xl font-serif mb-2">{marketIntelligence.report.headline}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                        {geminiPuneSeo.ecosystemSummary}
+                    </p>
+                    <Link href="/flats-in-pune" className="text-xs font-bold uppercase tracking-widest text-accent hover:underline">
+                        Explore All 12 Shapoorji Pallonji Pune Projects →
+                    </Link>
+                </aside>
             </main>
 
             {/* CTA Footer */}

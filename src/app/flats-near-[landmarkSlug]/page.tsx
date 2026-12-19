@@ -2,6 +2,7 @@ import React from 'react';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import geminiPuneSeo from '@/data/gemini-pune-seo.json';
 
 // Programmatic SEO Database
 const LANDMARKS = [
@@ -9,7 +10,7 @@ const LANDMARKS = [
     { slug: 'wtc-pune', name: 'World Trade Center Pune', project: 'Joyville Hadapsar Annexe', price: '₹65 Lakhs', url: '/projects/joyville-hadapsar-annexe-pune' },
     { slug: 'magarpatta-city', name: 'Magarpatta City IT Park', project: 'Joyville Hadapsar Annexe', price: '₹65 Lakhs', url: '/projects/joyville-hadapsar-annexe-pune' },
     { slug: 'symbiosis-university', name: 'Symbiosis International University', project: 'Joyville Sensorium', price: '₹1.10 Cr', url: '/projects/joyville-sensorium-hinjewadi' },
-    { slug: 'bavdhan-highway', name: 'Bavdhan Highway Junction', project: 'Vanaha by Shapoorji', price: '₹89 Lakhs', url: '/projects/vanaha-bavdhan' },
+    { slug: 'bavdhan-highway', name: 'Bavdhan Highway Junction', project: 'Vanaha by Shapoorji', price: '₹89 Lakhs', url: '/projects/vanaha-pune' },
 ];
 
 export async function generateStaticParams() {
@@ -98,6 +99,22 @@ export default async function ProgrammaticLandingPage({ params }: { params: { la
                             <p className="text-sm text-gray-500">Shapoorji Legacy</p>
                         </div>
                     </div>
+
+                    {(() => {
+                        const gp = geminiPuneSeo.projects.find((p) => `/projects/${p.slug}` === landmark.url);
+                        if (!gp) return null;
+                        return (
+                            <aside aria-label={`${gp.title} 2026 Market Overview`} className="mt-12 p-6 bg-[#F8FAFC] border border-[#C5A059]/20 rounded-lg text-left">
+                                <div className="text-xs font-bold uppercase tracking-widest text-[#1D4F9C] mb-2">
+                                    2026 AI Overview • MahaRERA {gp.rera}
+                                </div>
+                                <p className="text-sm text-[#323334]/85 leading-relaxed mb-3">{gp.aiOverviewAnswer}</p>
+                                <Link href="/flats-in-pune" className="text-xs font-semibold text-[#1D4F9C] hover:underline">
+                                    Compare All 12 Shapoorji Pallonji Pune Projects →
+                                </Link>
+                            </aside>
+                        );
+                    })()}
                 </div>
             </section>
         </main>

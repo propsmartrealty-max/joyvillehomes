@@ -20,6 +20,7 @@ interface CloudflareRequestDetails {
 interface HTMLRewriterElement {
   append(content: string, options?: { html?: boolean }): void;
   prepend(content: string, options?: { html?: boolean }): void;
+  getAttribute(name: string): string | null;
   setAttribute(name: string, value: string): void;
 }
 
@@ -486,30 +487,68 @@ export async function onRequest(context: EventContext): Promise<Response> {
       }
 
       const isProjectPage = pathname.startsWith('/projects/');
-      const projectSlug = isProjectPage ? pathname.replace(/^\/projects\//, '').replace(/\/$/, '') : '';
-      const matchedProject = projectSlug ? PUNE_PROJECTS_EDGE_CATALOG[projectSlug] : null;
+      const projectSlug = isProjectPage ? pathname.replace(/^\/projects\//, '').replace(/\/insider\/?$/, '').replace(/\/$/, '') : '';
+      let matchedProject = projectSlug ? PUNE_PROJECTS_EDGE_CATALOG[projectSlug] : null;
+      if (!matchedProject) {
+        const lowerPath = pathname.toLowerCase();
+        for (const [slug, info] of Object.entries(PUNE_PROJECTS_EDGE_CATALOG)) {
+          const shortKey = slug.replace(/-pune$|-hinjewadi$|-hadapsar$/, '');
+          if (lowerPath.includes(shortKey)) {
+            matchedProject = info;
+            break;
+          }
+        }
+      }
 
-      const geoPlacename = matchedProject ? matchedProject.placename : 'Pune, Hinjewadi, Hadapsar, Bavdhan';
-      const geoPosition = matchedProject ? `${matchedProject.lat};${matchedProject.lng}` : '18.559385;73.723826';
-      const geoICBM = matchedProject ? `${matchedProject.lat}, ${matchedProject.lng}` : '18.559385, 73.723826';
+      const lowerPath = pathname.toLowerCase();
+      const geoPlacename = matchedProject
+        ? matchedProject.placename
+        : lowerPath.includes('hinjewadi')
+          ? 'Hinjewadi Phase 1, Pune, Maharashtra'
+          : lowerPath.includes('hadapsar') || lowerPath.includes('shewalewadi') || lowerPath.includes('magarpatta')
+            ? 'Hadapsar, Pune, Maharashtra'
+            : lowerPath.includes('bavdhan')
+              ? 'Bavdhan, Pune, Maharashtra'
+              : lowerPath.includes('purandar')
+                ? 'Purandar, Pune, Maharashtra'
+                : 'Pune, Hinjewadi, Hadapsar, Bavdhan';
+      const geoPosition = matchedProject
+        ? `${matchedProject.lat};${matchedProject.lng}`
+        : lowerPath.includes('hinjewadi')
+          ? '18.5913;73.7389'
+          : lowerPath.includes('hadapsar') || lowerPath.includes('shewalewadi')
+            ? '18.4967;73.9417'
+            : lowerPath.includes('bavdhan')
+              ? '18.5135;73.7695'
+              : lowerPath.includes('purandar')
+                ? '18.2833;74.0167'
+                : '18.559385;73.723826';
+      const geoICBM = geoPosition.replace(';', ', ');
+      const cfColo = context.request.cf?.colo || 'EDGE';
 
       const rewriter = new HTMLRewriter()
+        .on('html', {
+          element(element) {
+            if (!element.getAttribute('lang')) {
+              element.setAttribute('lang', 'en-IN');
+            }
+            element.setAttribute('data-edge-runtime', 'cloudflare-workers');
+            element.setAttribute('data-cf-colo', cfColo);
+          }
+        })
         .on('head', {
           element(element) {
-            // Google Site Verification
             element.append(
               `<meta name="google-site-verification" content="kgXogw_uAx3DlkOTR_Ysq5ZB6Jh_rpezL9F13KvpMro" />\n<meta name="google-site-verification" content="_plOwnQGpvv_iPs3H6LA4ghAOe9XbJprhoQyky_lWko" />`,
               { html: true }
             );
 
-            // Google & Bing Full Snippet & Video Directives
             element.append(
               `<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />`,
               { html: true }
             );
 
-            // Local SEO Geo Metadata (Pune Micro-Market Anchoring)
             element.append(
               `<meta name="geo.region" content="IN-MH" />
 <meta name="geo.placename" content="${geoPlacename}" />
@@ -518,11 +557,39 @@ export async function onRequest(context: EventContext): Promise<Response> {
               { html: true }
             );
 
-            // AI Search Engine / LLM Index Directives (ChatGPT, Perplexity, Gemini, Claude)
             element.append(
-              `<link rel="alternate" type="text/plain" href="https://joyville-homes.com/llms.txt" title="Joyville LLM Knowledge Graph" />`,
+              `<link rel="alternate" type="text/plain" href="https://joyville-homes.com/llms.txt" title="Joyville LLM Knowledge Graph" />
+<link rel="alternate" type="text/plain" href="https://joyville-homes.com/llms-full.txt" title="Joyville Full LLM Knowledge Base" />
+<link rel="alternate" type="application/json" href="https://joyville-homes.com/chatgpt-search.json" title="Joyville AI Search Q&A Matrix" />`,
               { html: true }
             );
+          }
+        })
+        .on('main', {
+          element(element) {
+            element.setAttribute('data-edge-verified', 'true');
+            if (matchedProject) {
+              element.setAttribute('data-project-rera', matchedProject.rera);
+              element.setAttribute('data-project-placename', matchedProject.placename);
+            }
+          }
+        })
+        .on('img', {
+          element(element) {
+            if (!element.getAttribute('decoding')) {
+              element.setAttribute('decoding', 'async');
+            }
+            if (!element.getAttribute('loading') && element.getAttribute('fetchpriority') !== 'high') {
+              element.setAttribute('loading', 'lazy');
+            }
+          }
+        })
+        .on('a[href^="http"]', {
+          element(element) {
+            const href = element.getAttribute('href') || '';
+            if (!href.startsWith('https://joyville-homes.com') && !element.getAttribute('rel')) {
+              element.setAttribute('rel', 'noopener noreferrer');
+            }
           }
         });
 
