@@ -1,10 +1,10 @@
 {
-  "timestamp": "2026-12-19T13:53:32.771Z",
-  "totalCanonicalUrls": 335,
+  "timestamp": "2026-12-20T02:36:28.670Z",
+  "totalCanonicalUrls": 472,
   "tierBreakdown": {
-    "tier1": 71,
-    "tier2": 99,
-    "tier3": 165
+    "tier1": 133,
+    "tier2": 110,
+    "tier3": 229
   },
   "googleWebSubStatus": "Google WebSub Hub pinged (2/2 feeds accepted)",
   "googleIndexingApi": {
@@ -14,7 +14,7 @@
     "quotaReached": true
   },
   "indexNowBroadcast": {
-    "urlsDispatched": 335,
+    "urlsDispatched": 472,
     "engines": [
       "api.indexnow.org",
       "bing.com",
