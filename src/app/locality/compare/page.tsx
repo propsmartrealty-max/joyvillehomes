@@ -82,7 +82,7 @@ export default function LocalityComparePage() {
     };
 
     return (
-        <main className="min-h-[100dvh] bg-[#EEF2F6] pt-32 pb-24 text-[#323334]">
+        <div className="min-h-[100dvh] bg-[#EEF2F6] pt-32 pb-24 text-[#323334]">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(comparisonDatasetJsonLd) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(compareActionJsonLd) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
@@ -192,6 +192,6 @@ export default function LocalityComparePage() {
                     </div>
                 </section>
             </div>
-        </main>
+        </div>
     );
 }

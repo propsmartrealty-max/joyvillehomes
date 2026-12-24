@@ -62,7 +62,7 @@ export default function PuneRealEstateMarket() {
     };
 
     return (
-        <main className="min-h-[100dvh] bg-neutral pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+        <div className="min-h-[100dvh] bg-neutral pt-24 pb-16 px-4 sm:px-6 lg:px-8">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetLd) }} />
@@ -183,6 +183,6 @@ export default function PuneRealEstateMarket() {
                     </div>
                 </section>
             </div>
-        </main>
+        </div>
     );
 }

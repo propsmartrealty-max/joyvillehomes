@@ -168,12 +168,24 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         ]
     };
 
+    const articleFaqs = (geminiPuneSeo.faqs || []).slice(0, 4);
+    const faqLd = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": articleFaqs.map((f) => ({
+            "@type": "Question",
+            "name": f.question,
+            "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+        }))
+    };
+
     return (
         <article className="min-h-[100dvh] bg-[#EEF2F6] pt-32 pb-24 text-[#323334]">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
-            <div className="max-w-4xl mx-auto px-6 mb-12">
+            <header className="max-w-4xl mx-auto px-6 mb-12">
                 <Link href="/insights" className="inline-flex items-center gap-2 text-[#1D4F9C] hover:text-[#323334] font-light text-xs tracking-widest uppercase transition-colors mb-10">
                     <ArrowLeft size={16} /> Back to Insights
                 </Link>
@@ -193,21 +205,21 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 <div className="flex flex-wrap items-center justify-between border-y border-[#C5A059]/20 py-4 gap-6">
                     <div className="flex items-center gap-6 text-[#323334]/80 text-sm font-light">
                         <span className="flex items-center gap-2"><User size={16} className="text-[#1D4F9C]" /> {blog.author}</span>
-                        <span className="flex items-center gap-2"><Calendar size={16} className="text-[#1D4F9C]" /> {blog.date}</span>
+                        <time dateTime={new Date(blog.date).toISOString().slice(0, 10)} className="flex items-center gap-2"><Calendar size={16} className="text-[#1D4F9C]" /> {blog.date}</time>
                     </div>
 
                     <div className="flex items-center gap-4">
                         <span className="text-xs uppercase tracking-widest font-semibold text-[#323334]/60">Share</span>
                         <div className="flex items-center gap-3 text-[#1D4F9C]">
-                            <button className="hover:text-[#323334] transition-colors"><Linkedin size={18} /></button>
-                            <button className="hover:text-[#323334] transition-colors"><Twitter size={18} /></button>
-                            <button className="hover:text-[#323334] transition-colors"><Facebook size={18} /></button>
+                            <button type="button" aria-label="Share on LinkedIn" className="hover:text-[#323334] transition-colors"><Linkedin size={18} /></button>
+                            <button type="button" aria-label="Share on X" className="hover:text-[#323334] transition-colors"><Twitter size={18} /></button>
+                            <button type="button" aria-label="Share on Facebook" className="hover:text-[#323334] transition-colors"><Facebook size={18} /></button>
                         </div>
                     </div>
                 </div>
-            </div>
+            </header>
 
-            <div className="max-w-5xl mx-auto px-6 mb-16">
+            <figure className="max-w-5xl mx-auto px-6 mb-16">
                 <div className="relative aspect-[21/9] w-full bg-[#323334] rounded-sm overflow-hidden shadow-2xl">
                     <Image
                         src={blog.image}
@@ -218,7 +230,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                         sizes="(max-width: 1024px) 100vw, 1024px"
                     />
                 </div>
-            </div>
+                <figcaption className="mt-3 text-xs text-[#323334]/65 font-light">
+                    {blog.title} — Shapoorji Pallonji &amp; Joyville Homes Pune Market Research
+                </figcaption>
+            </figure>
 
             <div className="max-w-3xl mx-auto px-6">
                 <KeyFactsSummary takeaways={[

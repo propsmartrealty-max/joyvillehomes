@@ -37,7 +37,7 @@ export default function HomeClient() {
   const [activeFloorPlan, setActiveFloorPlan] = useState<"2BHK" | "3BHK">("2BHK");
 
   return (
-    <main className="bg-[#FFFFFF] min-h-[100dvh] text-[#323334] selection:bg-[#1D4F9C] selection:text-[#FFFFFF] overflow-hidden font-sans">
+    <div className="bg-[#FFFFFF] min-h-[100dvh] text-[#323334] selection:bg-[#1D4F9C] selection:text-[#FFFFFF] overflow-hidden font-sans">
       {/* RealEstateAgent schema provided by layout.tsx @graph — no duplicate needed */}
 
       {/* --- Ultra-Modern Hero Layout (Phase 3) --- */}
@@ -641,6 +641,6 @@ export default function HomeClient() {
 
       {/* Phase 22: Live Activity Feed */}
       <LiveActivityFeed />
-    </main>
+    </div>
   );
 }

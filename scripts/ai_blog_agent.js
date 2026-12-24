@@ -70,6 +70,50 @@ const PUNE_ECOSYSTEM_CLUSTERS = [
             "https://joyville-homes.com/projects/joyville-vyomora-hinjewadi",
             "https://joyville-homes.com/projects/the-vastion-sp-kingstown-pune"
         ]
+    },
+    {
+        slug: "tree-clouds-sp-kingstown-hadapsar-pune-review-2026",
+        topic: "Tree Clouds at SP Kingstown Hadapsar Pune: Floor Plans, ₹1.53 Cr Pricing & Biophilic Living 2026",
+        topicID: ["pune-townships", "pune-rental-market"],
+        category: "Project Deep-Dive",
+        links: [
+            "https://joyville-homes.com/projects/tree-clouds-sp-kingstown-pune",
+            "https://joyville-homes.com/projects/wildernest-sp-kingstown-pune",
+            "https://joyville-homes.com/locality/hadapsar"
+        ]
+    },
+    {
+        slug: "the-vastion-sp-kingstown-hadapsar-luxury-villas-2026",
+        topic: "The Vastion at SP Kingstown Hadapsar: 4 & 5 BHK Estate Villas & Villaments from ₹4.70 Cr Review 2026",
+        topicID: ["pune-townships", "nri-investment"],
+        category: "Ultra-Luxury Villas",
+        links: [
+            "https://joyville-homes.com/projects/the-vastion-sp-kingstown-pune",
+            "https://joyville-homes.com/projects/tree-clouds-sp-kingstown-pune",
+            "https://joyville-homes.com/locality/hadapsar"
+        ]
+    },
+    {
+        slug: "joyville-skyluxe-edition-hadapsar-3-bhk-luxury-2026",
+        topic: "Joyville Skyluxe Edition Hadapsar Pune: 3 BHK Ultra-Luxury Residences & Penthouse Guide 2026",
+        topicID: ["pune-townships", "pune-rental-market"],
+        category: "East Pune Luxury",
+        links: [
+            "https://joyville-homes.com/projects/joyville-skyluxe-hadapsar",
+            "https://joyville-homes.com/projects/joyville-celestia-hadapsar",
+            "https://joyville-homes.com/locality/shewalewadi"
+        ]
+    },
+    {
+        slug: "vanaha-springs-bavdhan-pune-hillside-homes-2026",
+        topic: "Vanaha Springs Bavdhan Pune: 1, 2 & 3 BHK Hillside Homes Near Oxford Golf Resort 2026",
+        topicID: ["pune-townships", "pune-rental-market"],
+        category: "West Pune Residences",
+        links: [
+            "https://joyville-homes.com/projects/vanaha-springs-pune",
+            "https://joyville-homes.com/projects/vanaha-pune",
+            "https://joyville-homes.com/locality/bavdhan"
+        ]
     }
 ];
 

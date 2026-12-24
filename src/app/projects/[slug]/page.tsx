@@ -880,7 +880,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             <LiveActivityFeed />
 
 
-<main>
+<div className="project-main-section">
 
                 {/* Hero Header */}
                 <header className="max-w-7xl mx-auto px-6 mb-16">
@@ -1783,7 +1783,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                     </div>
                 </div>
 
-            </main>
+            </div>
 
             {/* Intent-Based Navigation (Phase 13) */}
             <div className="max-w-7xl mx-auto px-6 mb-20">

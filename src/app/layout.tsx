@@ -123,7 +123,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -450,10 +450,16 @@ export default function RootLayout({
           </div>
         </noscript>
         <SGEAnswerHub />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-[#1D4F9C] focus:text-white focus:rounded-sm focus:text-xs focus:font-bold"
+        >
+          Skip to main content
+        </a>
         <ClientWrapper>
           <div className="min-h-[100dvh] flex flex-col relative text-foreground w-full overflow-x-hidden">
             <Navigation />
-            <main className="flex-grow flex flex-col">
+            <main id="main-content" tabIndex={-1} className="flex-grow flex flex-col">
               <PageTransition>{children}</PageTransition>
             </main>
           </div>

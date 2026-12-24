@@ -127,7 +127,7 @@ export default function ProjectsPortfolioClient() {
             </header>
 
             {/* Project Grid */}
-            <main className="max-w-6xl mx-auto px-6 space-y-12 mb-24">
+            <section className="max-w-6xl mx-auto px-6 space-y-12 mb-24">
                 {filteredProjects.length === 0 && (
                     <div className="flex flex-col items-center justify-center py-20 text-center bg-white border border-[#E2E8F0] rounded-lg shadow-sm">
                         <MapPin size={48} className="text-[#C5A059] mb-4 opacity-50" />
@@ -252,7 +252,7 @@ export default function ProjectsPortfolioClient() {
                         </div>
                     </div>
                 ))}
-            </main>
+            </section>
         </article>
     );
 }

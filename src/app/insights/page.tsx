@@ -7,6 +7,7 @@ import { blogs } from '@/data/blogs';
 import { experts } from '@/data/experts';
 import { TOPIC_HUBS } from '@/data/TopicIntelligence';
 import MicroMarketBulletin from '@/components/MicroMarketBulletin';
+import geminiPuneSeo from '@/data/gemini-pune-seo.json';
 
 export const metadata: Metadata = {
     title: {
@@ -44,6 +45,15 @@ export default function InsightsPage() {
                 }))
             },
             {
+                "@type": "FAQPage",
+                "@id": "https://joyville-homes.com/insights/#faq",
+                "mainEntity": (geminiPuneSeo.faqs || []).slice(0, 6).map((f) => ({
+                    "@type": "Question",
+                    "name": f.question,
+                    "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+                }))
+            },
+            {
                 "@type": "BreadcrumbList",
                 "@id": "https://joyville-homes.com/insights/#breadcrumb",
                 "itemListElement": [
@@ -66,14 +76,14 @@ export default function InsightsPage() {
             id: 'hadapsar',
             title: 'East Pune Township Corridor',
             description: 'Insights into the massive integrated townships near Magarpatta City and SP Infocity.',
-            topicIds: ['hadapsar-east-corridor', 'shewalewadi-growth'],
+            topicIds: ['pune-townships', 'hadapsar-east-corridor', 'shewalewadi-growth'],
             bg: 'bg-[#C5A059]/5'
         },
         {
             id: 'bavdhan',
-            title: 'Bavdhan Nature Valley',
+            title: 'Bavdhan Nature Valley & Pune West',
             description: 'Exploring the scarcity-driven luxury and biophilic living standards of Central-West Pune.',
-            topicIds: ['bavdhan-luxury'],
+            topicIds: ['bavdhan-luxury', 'pune-rental-market'],
             bg: 'bg-[#323334]/5'
         },
         {
@@ -92,7 +102,7 @@ export default function InsightsPage() {
     };
 
     return (
-        <main className="min-h-[100dvh] bg-[#EEF2F6] pt-32 pb-24 text-[#323334]">
+        <div className="min-h-[100dvh] bg-[#EEF2F6] pt-32 pb-24 text-[#323334]">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
             <header className="max-w-7xl mx-auto px-6 mb-20 text-center">
@@ -260,7 +270,40 @@ export default function InsightsPage() {
                         }
                     </div>
                 </section>
+                {/* Complete 12-Project Shapoorji Pallonji Pune Research Hub */}
+                <section aria-labelledby="sp-pune-12-hub" className="max-w-7xl mx-auto px-6">
+                    <div className="bg-[#FFFFFF] border border-[#C5A059]/25 p-8 rounded-sm shadow-sm">
+                        <h2 id="sp-pune-12-hub" className="text-2xl md:text-3xl font-serif text-[#323334] mb-3">
+                            All 12 Shapoorji Pallonji Pune Projects — 2026 Research Index
+                        </h2>
+                        <p className="text-sm text-[#323334]/75 mb-6">{geminiPuneSeo.ecosystemSummary}</p>
+                        <div className="grid md:grid-cols-3 gap-4 mb-8">
+                            {geminiPuneSeo.projects.map((gp) => (
+                                <article key={gp.slug} className="p-4 bg-[#F7F5F0] border border-[#C5A059]/15 rounded-sm">
+                                    <h3 className="text-base font-serif text-[#1D4F9C] font-semibold mb-1">
+                                        <Link href={`/projects/${gp.slug}`} className="hover:underline">{gp.title}</Link>
+                                    </h3>
+                                    <p className="text-xs font-semibold text-[#323334] mb-1">{gp.price} • {gp.corridor}</p>
+                                    <p className="text-xs text-[#323334]/75 line-clamp-2">{gp.aiOverviewAnswer}</p>
+                                </article>
+                            ))}
+                        </div>
+                        <h3 className="text-xl font-serif text-[#323334] mb-4">Shapoorji Pallonji Pune Buyer FAQs (2026)</h3>
+                        <div className="space-y-3">
+                            {(geminiPuneSeo.faqs || []).slice(0, 6).map((faq, idx) => (
+                                <details key={idx} className="border border-[#C5A059]/20 rounded-sm bg-[#F9FAFB]">
+                                    <summary className="px-5 py-3.5 cursor-pointer text-sm font-medium text-[#323334] hover:text-[#1D4F9C]">
+                                        {faq.question}
+                                    </summary>
+                                    <p className="px-5 pb-4 text-xs md:text-sm text-[#323334]/80 leading-relaxed">
+                                        {faq.answer}
+                                    </p>
+                                </details>
+                            ))}
+                        </div>
+                    </div>
+                </section>
             </div>
-        </main>
+        </div>
     );
 }

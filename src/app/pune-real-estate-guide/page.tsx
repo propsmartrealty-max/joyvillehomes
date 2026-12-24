@@ -141,7 +141,7 @@ export default async function HomebuyersGuide({
             </header>
 
             {/* Strategic Content Grid */}
-            <main className="max-w-7xl mx-auto px-6">
+            <div className="max-w-7xl mx-auto px-6">
                 <div className="grid md:grid-cols-3 gap-12 mb-32">
                     {sections.map((section, idx) => (
                         <div key={idx} className="bg-secondary/30 p-10 border border-border hover:border-accent/40 transition-all group">
@@ -247,7 +247,7 @@ export default async function HomebuyersGuide({
                         Explore All 12 Shapoorji Pallonji Pune Projects →
                     </Link>
                 </aside>
-            </main>
+            </div>
 
             {/* CTA Footer */}
             <footer className="bg-secondary py-20 text-center">
