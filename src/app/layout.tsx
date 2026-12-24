@@ -2,16 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import Navigation from "@/components/Navigation";
 import PageTransition from "@/components/PageTransition";
-import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import SGEAnswerHub from '@/components/SGEAnswerHub';
-import DemandPulse from '@/components/DemandPulse';
 import SEOFooter from "@/components/SEOFooter";
-import CookieConsent from "@/components/CookieConsent";
 import ClientWrapper from "@/components/ClientWrapper";
-import WebMCPProvider from "@/components/WebMCPProvider";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import Script from 'next/script';
-import SovereignExitIntent from "@/components/SovereignExitIntent";
 import { ENTITIES } from '@/data/entities';
 import { experts } from "@/data/experts";
 import { SITE_WIDE_HARDENED_KEYWORDS } from "@/data/KeywordIntelligence";
@@ -20,11 +15,13 @@ import "./globals.css";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -133,7 +130,6 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
         <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <link rel="preload" href="/images/desktop-poster.webp" as="image" type="image/webp" />
         <meta name="geo.region" content="IN-MH" />
         <meta name="geo.placename" content="Pune" />
         <meta name="geo.position" content="18.5913;73.7389" />
@@ -455,9 +451,6 @@ export default function RootLayout({
         </noscript>
         <SGEAnswerHub />
         <ClientWrapper>
-          <WebMCPProvider />
-          <DemandPulse />
-          <FloatingWhatsApp />
           <div className="min-h-[100dvh] flex flex-col relative text-foreground w-full overflow-x-hidden">
             <Navigation />
             <main className="flex-grow flex flex-col">
@@ -465,8 +458,6 @@ export default function RootLayout({
             </main>
           </div>
           <SEOFooter />
-          <SovereignExitIntent />
-          <CookieConsent />
         </ClientWrapper>
         {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ? (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />

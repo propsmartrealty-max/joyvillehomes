@@ -267,12 +267,17 @@ export default function Navigation() {
                             </AnimatePresence>
                         </div>
 
-                        {/* 4. Amenities */}
+                        {/* 4. Flats in Pune */}
+                        <Link href="/flats-in-pune" className="hover:text-[#1D4F9C] transition-colors py-2">
+                            Flats in Pune
+                        </Link>
+
+                        {/* 5. Amenities */}
                         <Link href="/amenities" className="hover:text-[#1D4F9C] transition-colors py-2">
                             Amenities
                         </Link>
 
-                        {/* 5. Insights */}
+                        {/* 6. Insights */}
                         <Link href="/insights" className="hover:text-[#1D4F9C] transition-colors py-2">
                             Insights
                         </Link>
@@ -326,8 +331,11 @@ export default function Navigation() {
                                     Residences & Locations
                                 </span>
                                 <div className="grid grid-cols-2 gap-2">
-                                    <Link onClick={() => setIsMobileMenuOpen(false)} href="/projects" className="p-3 bg-slate-50 rounded-xl text-xs font-bold text-[#1E293B] hover:text-[#1D4F9C] border border-slate-100 col-span-2">
+                                    <Link onClick={() => setIsMobileMenuOpen(false)} href="/projects" className="p-3 bg-slate-50 rounded-xl text-xs font-bold text-[#1E293B] hover:text-[#1D4F9C] border border-slate-100">
                                         All Flagship Projects ({projects.length})
+                                    </Link>
+                                    <Link onClick={() => setIsMobileMenuOpen(false)} href="/flats-in-pune" className="p-3 bg-slate-50 rounded-xl text-xs font-bold text-[#1E293B] hover:text-[#1D4F9C] border border-slate-100">
+                                        Flats in Pune Directory
                                     </Link>
                                     <Link onClick={() => setIsMobileMenuOpen(false)} href="/locality/hinjewadi" className="p-3 bg-slate-50 rounded-xl text-xs font-bold text-[#1E293B] hover:text-[#1D4F9C] border border-slate-100">
                                         Hinjewadi (West)

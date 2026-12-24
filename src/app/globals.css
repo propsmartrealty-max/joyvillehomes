@@ -100,7 +100,8 @@ body {
 }
 
 /* Rendering performance: skip off-screen layout/paint */
-footer, 
+footer,
+main > section:nth-of-type(n+3),
 .seo-section,
 .faq-section,
 .content-defer {

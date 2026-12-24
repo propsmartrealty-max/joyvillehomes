@@ -44,12 +44,7 @@ export default function HomeClient() {
       <section className="relative h-[100dvh] w-full flex items-center overflow-hidden bg-[#EEF2F6]">
         {/* Animated Background Parallax */}
         <div className="absolute inset-0 z-0">
-          <motion.div
-            initial={{ scale: 1.1, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 3, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full h-full relative"
-          >
+          <div className="w-full h-full relative">
             <Image
               src="/images/desktop-poster.webp"
               fill
@@ -59,7 +54,7 @@ export default function HomeClient() {
               fetchPriority="high"
               sizes="(max-width: 1200px) 100vw, 100vw"
             />
-          </motion.div>
+          </div>
 
           {/* Advanced Gradient Overlays for Depth */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#FFFFFF]/90 via-[#FFFFFF]/60 to-transparent z-10" />
@@ -74,14 +69,9 @@ export default function HomeClient() {
 
           {/* Left Hero Content - Magnetic Typography */}
           <div className="flex-1 md:pr-10 lg:pr-20">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1.2, delay: 0.5, ease: "easeOut" }}
-              className="inline-flex items-center gap-4 text-[#1D4F9C] font-light text-[10px] tracking-[0.4em] uppercase mb-10"
-            >
+            <div className="inline-flex items-center gap-4 text-[#1D4F9C] font-light text-[10px] tracking-[0.4em] uppercase mb-10">
               <span className="w-12 h-[1px] bg-[#1D4F9C]" /> Pune&apos;s Finest Address
-            </motion.div>
+            </div>
 
             <motion.h1
               initial={{ opacity: 1, y: 0 }} // LCP Optimization: Visible immediately
